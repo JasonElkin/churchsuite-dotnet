@@ -25,11 +25,19 @@ function Get-LastStableTag {
 # The next version for a bump of the last stable release, as a pre-release on the given channel if one is given.
 # Pending pre-releases count: with v0.3.0-beta.2 out, a minor or patch bump from v0.2.0 gives 0.3.0 (or 0.3.0-rc.1).
 # With no stable release yet, major gives 1.0.0 (or 1.0.0-rc.1) and anything else 0.1.0.
-function Get-NextVersion([string] $Bump, [string] $Prerelease) {
+# An explicit $Version (major.minor.patch) replaces the bump, e.g. to step over versions already on NuGet whose tags
+# are gone; it must be above the last stable release, and pre-release numbering on it still follows the tags.
+function Get-NextVersion([string] $Bump, [string] $Prerelease, [string] $Version = "") {
     $tags = Get-ReleaseTags
     $stable = $tags | Where-Object { -not $_.Channel } | Select-Object -Last 1
 
-    $base = if ($stable) {
+    $base = if ($Version) {
+        if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Version '$Version' must be major.minor.patch, e.g. 0.3.0 (use the prerelease channel for -alpha.N)." }
+        $explicit = [version]$Version
+        if ($stable -and $explicit -le $stable.Base) { throw "Version $Version is not above the last stable release $($stable.Tag)." }
+        $explicit
+    }
+    elseif ($stable) {
         $v = $stable.Base
         switch ($Bump) {
             "major" { [version]::new($v.Major + 1, 0, 0) }
@@ -42,7 +50,7 @@ function Get-NextVersion([string] $Bump, [string] $Prerelease) {
     else { [version]"0.1.0" }
 
     $pending = $tags | Where-Object { $_.Channel -and (-not $stable -or $_.Base -gt $stable.Base) } | Select-Object -Last 1
-    if ($pending -and $pending.Base -gt $base) { $base = $pending.Base }
+    if (-not $Version -and $pending -and $pending.Base -gt $base) { $base = $pending.Base }
 
     if (-not $Prerelease) { return "$base" }
 

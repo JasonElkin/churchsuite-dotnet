@@ -76,9 +76,10 @@ Run **Release** from the Actions tab for core/DI changes, one-off releases or pr
 |---|---|---|
 | `bump` | `minor` (default), `patch`, `major` | Which part of the last stable version to increment. `major` from 0.x, or before any stable release, gives 1.0.0. |
 | `prerelease` | `none` (default), `alpha`, `beta`, `rc` | Publish a pre-release instead, e.g. `v0.3.0-beta.1`. |
+| `version` | empty (default), or `major.minor.patch` | Release this version instead of bumping; `bump` is ignored and `prerelease` still applies (`0.3.0` + `alpha` gives `v0.3.0-alpha.1`). Must be above the last stable tag. Use it to step over versions that are on NuGet but whose tags were deleted. |
 | `dry_run` | `false` (default), `true` | Plan and pack only; publish nothing. |
 
-It does nothing if nothing has changed since the last stable release.
+It does nothing if nothing has changed since the last stable release, and fails before tagging if NuGet already has the planned version (NuGet versions can't be reused, even after their tag is deleted).
 
 Pre-releases:
 
@@ -89,5 +90,5 @@ Pre-releases:
 Preview the next release and its notes locally:
 
 ```powershell
-./scripts/tag-release.ps1 [-Bump minor] [-Prerelease beta]
+./scripts/tag-release.ps1 [-Bump minor] [-Prerelease beta] [-Version 0.3.0]
 ```

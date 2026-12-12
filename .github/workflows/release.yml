@@ -2,7 +2,7 @@ name: Release
 # The version is only known once the plan step runs; it is shown in the run summary and as an annotation.
 run-name: >-
   ${{ github.event_name == 'workflow_dispatch'
-      && format('Release ({0}{1}){2}', inputs.bump, inputs.prerelease != 'none' && format(', {0}', inputs.prerelease) || '', inputs.dry_run && ' [dry run]' || '')
+      && format('Release ({0}{1}){2}', inputs.version != '' && inputs.version || inputs.bump, inputs.prerelease != 'none' && format(', {0}', inputs.prerelease) || '', inputs.dry_run && ' [dry run]' || '')
       || format('Release from PR #{0}', github.event.pull_request.number) }}
 
 # Publishes every package to NuGet at one shared version (lockstep, tag v<version>, or v<version>-<alpha|beta|rc>.<n>).
@@ -25,6 +25,10 @@ on:
         type: choice
         options: [none, alpha, beta, rc]
         default: none
+      version:
+        description: Release this major.minor.patch instead of bumping (bump is ignored; prerelease still applies, e.g. 0.3.0 + alpha gives v0.3.0-alpha.1)
+        type: string
+        default: ''
       dry_run:
         description: Plan and pack only; push nothing
         type: boolean
@@ -66,6 +70,7 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
           BUMP: ${{ inputs.bump }}
           PRERELEASE: ${{ inputs.prerelease }}
+          VERSION: ${{ inputs.version }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           # Say what this run publishes (or would) on the run page: an annotation plus the job summary.
@@ -93,23 +98,32 @@ jobs:
             if ($releasePlan -match '(?m)^\s*breaking:\s*(?<modules>\S.*?)\s*$') { $breaking = $Matches.modules }
           }
 
-          $json = ./scripts/tag-release.ps1 -Bump $bump -Prerelease $prerelease -Breaking $breaking -DetailsUrl $env:PR_URL -Json
+          $version = "$env:VERSION".Trim() -replace '^v', ''
+          $json = ./scripts/tag-release.ps1 -Bump $bump -Prerelease $prerelease -Version $version -Breaking $breaking -DetailsUrl $env:PR_URL -Json
           if (-not $json) { Write-Outcome "Nothing to release" "No changes since the last release (or HEAD is already tagged)."; return }
           $plan = $json | ConvertFrom-Json
           $kind = if ($plan.Prerelease) { "pre-release" } else { "stable release" }
           $since = if ($plan.LastTag) { "after $($plan.LastTag)" } else { "first release" }
+          $how = if ($version) { "version set to $version" } else { "$bump bump" }
+
+          # NuGet versions can't be reused, even after a tag is deleted, and push --skip-duplicate would hide the clash.
+          $published = (Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/churchsuitedotnet/index.json -SkipHttpErrorCheck).versions
+          if ($published -contains $plan.Version) {
+            throw "ChurchSuiteDotNet $($plan.Version) is already on NuGet (published: $($published -join ', ')). Set the version input to a higher major.minor.patch."
+          }
+
           if ($env:DRY_RUN -eq 'true') {
-            Write-Outcome "Dry run: would publish $($plan.Version)" "Tag $($plan.Tag), $kind, $since ($bump bump). Nothing is pushed to NuGet or GitHub."
+            Write-Outcome "Dry run: would publish $($plan.Version)" "Tag $($plan.Tag), $kind, $since ($how). Nothing is pushed to NuGet or GitHub."
           }
           else {
-            Write-Outcome "Publishing $($plan.Version)" "Tag $($plan.Tag), $kind, $since ($bump bump)."
+            Write-Outcome "Publishing $($plan.Version)" "Tag $($plan.Tag), $kind, $since ($how)."
           }
           "<details><summary>Release notes</summary>`n`n$($plan.Notes)`n`n</details>" | Add-Content $env:GITHUB_STEP_SUMMARY
           $plan.Notes | Set-Content "$env:RUNNER_TEMP/notes.md"
           "tag=$($plan.Tag)" | Add-Content $env:GITHUB_OUTPUT
           "version=$($plan.Version)" | Add-Content $env:GITHUB_OUTPUT
           "prerelease=$($plan.Prerelease.ToString().ToLowerInvariant())" | Add-Content $env:GITHUB_OUTPUT
-          Write-Host "Releasing $($plan.Tag) ($bump since $(if ($plan.LastTag) { $plan.LastTag } else { 'nothing' }))`n`n$($plan.Notes)"
+          Write-Host "Releasing $($plan.Tag) ($how since $(if ($plan.LastTag) { $plan.LastTag } else { 'nothing' }))`n`n$($plan.Notes)"
 
       - name: Test
         if: steps.plan.outputs.tag != ''

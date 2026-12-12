@@ -17,6 +17,11 @@
     Release a pre-release on this channel (alpha, beta or rc) instead of a stable version, numbered after any
     earlier ones for the same version (v0.3.0-beta.1, v0.3.0-beta.2, v0.3.0-rc.1, ...).
 
+.PARAMETER Version
+    Release this major.minor.patch version instead of bumping (-Bump is ignored), e.g. -Version 0.3.0 -Prerelease
+    alpha for v0.3.0-alpha.1. Use it to step over versions already on NuGet whose tags no longer exist. It must be
+    above the last stable release tag.
+
 .PARAMETER Breaking
     Projects whose generated API has breaking changes (comma separated or as an array), listed under a flagged
     section of the release notes.
@@ -32,6 +37,7 @@
 param(
     [ValidateSet("major", "minor", "patch")] [string] $Bump = "minor",
     [ValidateSet("", "alpha", "beta", "rc")] [string] $Prerelease = "",
+    [string] $Version = "",
     [string[]] $Breaking = @(),
     [string] $DetailsUrl = "",
     [switch] $Json
@@ -48,7 +54,7 @@ try {
 
     $tags = Get-ReleaseTags
     $lastStable = ($tags | Where-Object { -not $_.Channel } | Select-Object -Last 1).Tag
-    $version = Get-NextVersion $Bump $Prerelease
+    $version = Get-NextVersion $Bump $Prerelease $Version
 
     # Nothing to release if nothing changed since the last stable release, or if HEAD already has this pre-release.
     $sinceStable = @(git log $(if ($lastStable) { "$lastStable..HEAD" } else { "HEAD" }) --oneline -- @releasePaths)
