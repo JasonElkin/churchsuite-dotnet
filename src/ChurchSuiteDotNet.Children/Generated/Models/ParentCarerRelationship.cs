@@ -34,10 +34,10 @@ namespace ChurchSuiteDotNet.Children.Models
         /// <summary>A single Parent/Carer from the Children&apos;s module.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::ChurchSuiteDotNet.Children.Models.ParentCarerRelationship_parent_carer? ParentCarer { get; set; }
+        public global::ChurchSuiteDotNet.Children.Models.ParentCarer? ParentCarer { get; set; }
 #nullable restore
 #else
-        public global::ChurchSuiteDotNet.Children.Models.ParentCarerRelationship_parent_carer ParentCarer { get; set; }
+        public global::ChurchSuiteDotNet.Children.Models.ParentCarer ParentCarer { get; set; }
 #endif
         /// <summary>The relationship between the Parent/Carer and the Child.</summary>
         public global::ChurchSuiteDotNet.Children.Models.ParentCarerRelationship_relationship_type? RelationshipType { get; set; }
@@ -65,7 +65,7 @@ namespace ChurchSuiteDotNet.Children.Models
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "is_primary", n => { IsPrimary = n.GetBoolValue(); } },
                 { "order", n => { Order = n.GetIntValue(); } },
-                { "parent_carer", n => { ParentCarer = n.GetObjectValue<global::ChurchSuiteDotNet.Children.Models.ParentCarerRelationship_parent_carer>(global::ChurchSuiteDotNet.Children.Models.ParentCarerRelationship_parent_carer.CreateFromDiscriminatorValue); } },
+                { "parent_carer", n => { ParentCarer = n.GetObjectValue<global::ChurchSuiteDotNet.Children.Models.ParentCarer>(global::ChurchSuiteDotNet.Children.Models.ParentCarer.CreateFromDiscriminatorValue); } },
                 { "relationship_type", n => { RelationshipType = n.GetEnumValue<global::ChurchSuiteDotNet.Children.Models.ParentCarerRelationship_relationship_type>(); } },
             };
         }
@@ -82,7 +82,7 @@ namespace ChurchSuiteDotNet.Children.Models
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("is_primary", IsPrimary);
             writer.WriteIntValue("order", Order);
-            writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.ParentCarerRelationship_parent_carer>("parent_carer", ParentCarer);
+            writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.ParentCarer>("parent_carer", ParentCarer);
             writer.WriteEnumValue<global::ChurchSuiteDotNet.Children.Models.ParentCarerRelationship_relationship_type>("relationship_type", RelationshipType);
         }
     }

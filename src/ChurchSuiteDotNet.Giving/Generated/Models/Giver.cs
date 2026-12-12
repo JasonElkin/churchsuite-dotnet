@@ -31,6 +31,14 @@ namespace ChurchSuiteDotNet.Giving.Models
 #else
         public List<string> BankReferences { get; set; }
 #endif
+        /// <summary>The Giver&apos;s communication preferences.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ChurchSuiteDotNet.Giving.Models.Giver_communication? Communication { get; set; }
+#nullable restore
+#else
+        public global::ChurchSuiteDotNet.Giving.Models.Giver_communication Communication { get; set; }
+#endif
         /// <summary>The Contact ID, if the Giver is linked to a Contact.</summary>
         public int? ContactId { get; set; }
         /// <summary>Date and time the Giver&apos;s record was created.</summary>
@@ -129,6 +137,8 @@ namespace ChurchSuiteDotNet.Giving.Models
 #else
         public string SpouseFirstName { get; set; }
 #endif
+        /// <summary>The Giver&apos;s spouse Contact ID, if the giver is a Contact and `is_couple` is `true`.</summary>
+        public int? SpouseId { get; set; }
         /// <summary>The spouse&apos;s last name, null if the giver is not a couple.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -168,6 +178,7 @@ namespace ChurchSuiteDotNet.Giving.Models
                 { "address", n => { Address = n.GetObjectValue<global::ChurchSuiteDotNet.Giving.Models.Giver_address>(global::ChurchSuiteDotNet.Giving.Models.Giver_address.CreateFromDiscriminatorValue); } },
                 { "archived_at", n => { ArchivedAt = n.GetDateTimeOffsetValue(); } },
                 { "bank_references", n => { BankReferences = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "communication", n => { Communication = n.GetObjectValue<global::ChurchSuiteDotNet.Giving.Models.Giver_communication>(global::ChurchSuiteDotNet.Giving.Models.Giver_communication.CreateFromDiscriminatorValue); } },
                 { "contact_id", n => { ContactId = n.GetIntValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
@@ -187,6 +198,7 @@ namespace ChurchSuiteDotNet.Giving.Models
                 { "reference", n => { Reference = n.GetStringValue(); } },
                 { "site_ids", n => { SiteIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "spouse_first_name", n => { SpouseFirstName = n.GetStringValue(); } },
+                { "spouse_id", n => { SpouseId = n.GetIntValue(); } },
                 { "spouse_last_name", n => { SpouseLastName = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::ChurchSuiteDotNet.Giving.Models.Giver_status>(); } },
                 { "telephone", n => { Telephone = n.GetStringValue(); } },
@@ -202,6 +214,7 @@ namespace ChurchSuiteDotNet.Giving.Models
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Giving.Models.Giver_address>("address", Address);
             writer.WriteDateTimeOffsetValue("archived_at", ArchivedAt);
             writer.WriteCollectionOfPrimitiveValues<string>("bank_references", BankReferences);
+            writer.WriteObjectValue<global::ChurchSuiteDotNet.Giving.Models.Giver_communication>("communication", Communication);
             writer.WriteIntValue("contact_id", ContactId);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("created_by", CreatedBy);
@@ -221,6 +234,7 @@ namespace ChurchSuiteDotNet.Giving.Models
             writer.WriteStringValue("reference", Reference);
             writer.WriteCollectionOfPrimitiveValues<int?>("site_ids", SiteIds);
             writer.WriteStringValue("spouse_first_name", SpouseFirstName);
+            writer.WriteIntValue("spouse_id", SpouseId);
             writer.WriteStringValue("spouse_last_name", SpouseLastName);
             writer.WriteEnumValue<global::ChurchSuiteDotNet.Giving.Models.Giver_status>("status", Status);
             writer.WriteStringValue("telephone", Telephone);

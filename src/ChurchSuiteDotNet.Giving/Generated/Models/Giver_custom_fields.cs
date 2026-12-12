@@ -60,11 +60,19 @@ namespace ChurchSuiteDotNet.Giving.Models
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields.Giver_custom_fields_value>("value", Value);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember1"/>, <see cref="global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember3"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember2&gt;
+        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Giving.Models.Address"/>, <see cref="global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember1"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember2&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Giver_custom_fields_value : IComposedTypeWrapper, IParsable
         {
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Giving.Models.Address"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Giving.Models.Address? Address { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Giving.Models.Address Address { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,14 +88,6 @@ namespace ChurchSuiteDotNet.Giving.Models
 #nullable restore
 #else
             public List<global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember2> GiverCustomFieldsValueMember2 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember3"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember3? GiverCustomFieldsValueMember3 { get; set; }
-#nullable restore
-#else
-            public global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember3 GiverCustomFieldsValueMember3 { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -123,13 +123,13 @@ namespace ChurchSuiteDotNet.Giving.Models
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(GiverCustomFieldsValueMember1 != null)
+                if(Address != null)
+                {
+                    return Address.GetFieldDeserializers();
+                }
+                else if(GiverCustomFieldsValueMember1 != null)
                 {
                     return GiverCustomFieldsValueMember1.GetFieldDeserializers();
-                }
-                else if(GiverCustomFieldsValueMember3 != null)
-                {
-                    return GiverCustomFieldsValueMember3.GetFieldDeserializers();
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -140,13 +140,13 @@ namespace ChurchSuiteDotNet.Giving.Models
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(GiverCustomFieldsValueMember1 != null)
+                if(Address != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Giving.Models.Address>(null, Address);
+                }
+                else if(GiverCustomFieldsValueMember1 != null)
                 {
                     writer.WriteObjectValue<global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember1>(null, GiverCustomFieldsValueMember1);
-                }
-                else if(GiverCustomFieldsValueMember3 != null)
-                {
-                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Giving.Models.Giver_custom_fields_valueMember3>(null, GiverCustomFieldsValueMember3);
                 }
                 else if(String != null)
                 {

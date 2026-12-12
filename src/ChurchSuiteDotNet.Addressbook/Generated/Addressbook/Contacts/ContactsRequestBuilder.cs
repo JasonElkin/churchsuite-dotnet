@@ -35,7 +35,7 @@ namespace ChurchSuiteDotNet.Addressbook.Addressbook.Contacts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ContactsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/addressbook/contacts{?address_visible*,email_visible*,mobile_visible*,name_visible*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*,telephone_visible*}", pathParameters)
+        public ContactsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/addressbook/contacts{?address_visible*,contact_ids%5B%5D*,email_visible*,mobile_visible*,name_visible*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*,telephone_visible*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace ChurchSuiteDotNet.Addressbook.Addressbook.Contacts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ContactsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/addressbook/contacts{?address_visible*,email_visible*,mobile_visible*,name_visible*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*,telephone_visible*}", rawUrl)
+        public ContactsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/addressbook/contacts{?address_visible*,contact_ids%5B%5D*,email_visible*,mobile_visible*,name_visible*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*,telephone_visible*}", rawUrl)
         {
         }
         /// <summary>
@@ -165,6 +165,16 @@ namespace ChurchSuiteDotNet.Addressbook.Addressbook.Contacts
             /// <summary>Filter records to those matching marked as having their address visible in My ChurchSuite.</summary>
             [QueryParameter("address_visible")]
             public bool? AddressVisible { get; set; }
+            /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("contact_ids%5B%5D")]
+            public int?[]? ContactIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("contact_ids%5B%5D")]
+            public int?[] ContactIds { get; set; }
+#endif
             /// <summary>Filter records to those matching marked as having their email visible in My ChurchSuite.</summary>
             [QueryParameter("email_visible")]
             public bool? EmailVisible { get; set; }

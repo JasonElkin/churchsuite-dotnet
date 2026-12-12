@@ -73,6 +73,14 @@ namespace ChurchSuiteDotNet.Bookings.Models
 #endif
         /// <summary>The Custom Field type.</summary>
         public global::ChurchSuiteDotNet.Bookings.Models.CustomField_type? Type { get; set; }
+        /// <summary>Who the resource is visible to, or null if there are no restrictions.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ChurchSuiteDotNet.Bookings.Models.Visible_to? VisibleTo { get; set; }
+#nullable restore
+#else
+        public global::ChurchSuiteDotNet.Bookings.Models.Visible_to VisibleTo { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -103,6 +111,7 @@ namespace ChurchSuiteDotNet.Bookings.Models
                 { "required", n => { Required = n.GetBoolValue(); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::ChurchSuiteDotNet.Bookings.Models.CustomField_settings>(global::ChurchSuiteDotNet.Bookings.Models.CustomField_settings.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetEnumValue<global::ChurchSuiteDotNet.Bookings.Models.CustomField_type>(); } },
+                { "visible_to", n => { VisibleTo = n.GetObjectValue<global::ChurchSuiteDotNet.Bookings.Models.Visible_to>(global::ChurchSuiteDotNet.Bookings.Models.Visible_to.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -124,6 +133,7 @@ namespace ChurchSuiteDotNet.Bookings.Models
             writer.WriteBoolValue("required", Required);
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Bookings.Models.CustomField_settings>("settings", Settings);
             writer.WriteEnumValue<global::ChurchSuiteDotNet.Bookings.Models.CustomField_type>("type", Type);
+            writer.WriteObjectValue<global::ChurchSuiteDotNet.Bookings.Models.Visible_to>("visible_to", VisibleTo);
         }
     }
 }

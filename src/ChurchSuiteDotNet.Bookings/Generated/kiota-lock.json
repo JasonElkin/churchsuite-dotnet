@@ -1,6 +1,6 @@
 {
-  "descriptionHash": "A5EFBED417AB84C81D7915FD91A6AE8D730D4A5FCE3C4175A19FD8DB4F8690200F953575EB9269E6A693060EA836A2F9B98E9BF25E80E7C4F4F553129339274E",
-  "descriptionLocation": "https://raw.githubusercontent.com/ChurchSuite/churchsuite-api/refs/heads/master/src/bookings.yaml",
+  "descriptionHash": "1DE09A5F1AAF102395F883156448CD135283AB899AFDD4640CF7F03F4F1D0BE9F75AFB30EF2302E5A68189B279F21993A91657235F374324BCE6D5883AFA448E",
+  "descriptionLocation": "../../../specs/bookings.yaml",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.35.0",
   "clientClassName": "BookingsClient",

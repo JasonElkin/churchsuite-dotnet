@@ -60,7 +60,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
             writer.WriteObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields.Group_custom_fields_value>("value", Value);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember1"/>, <see cref="global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2&gt;
+        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember1"/>, <see cref="global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Group_custom_fields_value : IComposedTypeWrapper, IParsable
@@ -73,21 +73,21 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
 #else
             public global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember1 GroupCustomFieldsValueMember1 { get; set; }
 #endif
-            /// <summary>Composed type representation for type List&lt;global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2&gt;</summary>
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            public List<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2>? GroupCustomFieldsValueMember2 { get; set; }
+            public global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2? GroupCustomFieldsValueMember2 { get; set; }
 #nullable restore
 #else
-            public List<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2> GroupCustomFieldsValueMember2 { get; set; }
+            public global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2 GroupCustomFieldsValueMember2 { get; set; }
 #endif
-            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3"/></summary>
+            /// <summary>Composed type representation for type List&lt;global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3&gt;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            public global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3? GroupCustomFieldsValueMember3 { get; set; }
+            public List<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3>? GroupCustomFieldsValueMember3 { get; set; }
 #nullable restore
 #else
-            public global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3 GroupCustomFieldsValueMember3 { get; set; }
+            public List<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3> GroupCustomFieldsValueMember3 { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -111,9 +111,9 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
                 {
                     result.String = stringValue;
                 }
-                else if(parseNode.GetCollectionOfObjectValues<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2>(global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2.CreateFromDiscriminatorValue)?.AsList() is List<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2> groupCustomFieldsValueMember2Value)
+                else if(parseNode.GetCollectionOfObjectValues<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3>(global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3.CreateFromDiscriminatorValue)?.AsList() is List<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3> groupCustomFieldsValueMember3Value)
                 {
-                    result.GroupCustomFieldsValueMember2 = groupCustomFieldsValueMember2Value;
+                    result.GroupCustomFieldsValueMember3 = groupCustomFieldsValueMember3Value;
                 }
                 return result;
             }
@@ -127,9 +127,9 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
                 {
                     return GroupCustomFieldsValueMember1.GetFieldDeserializers();
                 }
-                else if(GroupCustomFieldsValueMember3 != null)
+                else if(GroupCustomFieldsValueMember2 != null)
                 {
-                    return GroupCustomFieldsValueMember3.GetFieldDeserializers();
+                    return GroupCustomFieldsValueMember2.GetFieldDeserializers();
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -144,17 +144,17 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
                 {
                     writer.WriteObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember1>(null, GroupCustomFieldsValueMember1);
                 }
-                else if(GroupCustomFieldsValueMember3 != null)
+                else if(GroupCustomFieldsValueMember2 != null)
                 {
-                    writer.WriteObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3>(null, GroupCustomFieldsValueMember3);
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2>(null, GroupCustomFieldsValueMember2);
                 }
                 else if(String != null)
                 {
                     writer.WriteStringValue(null, String);
                 }
-                else if(GroupCustomFieldsValueMember2 != null)
+                else if(GroupCustomFieldsValueMember3 != null)
                 {
-                    writer.WriteCollectionOfObjectValues<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2>(null, GroupCustomFieldsValueMember2);
+                    writer.WriteCollectionOfObjectValues<global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember3>(null, GroupCustomFieldsValueMember3);
                 }
             }
         }

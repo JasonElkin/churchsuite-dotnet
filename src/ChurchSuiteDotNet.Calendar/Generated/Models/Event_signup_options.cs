@@ -17,13 +17,13 @@ namespace ChurchSuiteDotNet.Calendar.Models
         public bool? AllowCancel { get; set; }
         /// <summary>The maximum number of people who can sign up for the Event.</summary>
         public int? Capacity { get; set; }
-        /// <summary>Confirmation email details.</summary>
+        /// <summary>The confirmation_email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::ChurchSuiteDotNet.Calendar.Models.Event_signup_options_confirmation_email? ConfirmationEmail { get; set; }
+        public UntypedNode? ConfirmationEmail { get; set; }
 #nullable restore
 #else
-        public global::ChurchSuiteDotNet.Calendar.Models.Event_signup_options_confirmation_email ConfirmationEmail { get; set; }
+        public UntypedNode ConfirmationEmail { get; set; }
 #endif
         /// <summary>Whether this Event can be signed up to in Embed/Connect.</summary>
         public bool? EmbedSignup { get; set; }
@@ -51,7 +51,7 @@ namespace ChurchSuiteDotNet.Calendar.Models
             {
                 { "allow_cancel", n => { AllowCancel = n.GetBoolValue(); } },
                 { "capacity", n => { Capacity = n.GetIntValue(); } },
-                { "confirmation_email", n => { ConfirmationEmail = n.GetObjectValue<global::ChurchSuiteDotNet.Calendar.Models.Event_signup_options_confirmation_email>(global::ChurchSuiteDotNet.Calendar.Models.Event_signup_options_confirmation_email.CreateFromDiscriminatorValue); } },
+                { "confirmation_email", n => { ConfirmationEmail = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "embed_signup", n => { EmbedSignup = n.GetBoolValue(); } },
                 { "my_signup", n => { MySignup = n.GetBoolValue(); } },
                 { "sequence_signup", n => { SequenceSignup = n.GetBoolValue(); } },
@@ -66,7 +66,7 @@ namespace ChurchSuiteDotNet.Calendar.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("allow_cancel", AllowCancel);
             writer.WriteIntValue("capacity", Capacity);
-            writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Models.Event_signup_options_confirmation_email>("confirmation_email", ConfirmationEmail);
+            writer.WriteObjectValue<UntypedNode>("confirmation_email", ConfirmationEmail);
             writer.WriteBoolValue("embed_signup", EmbedSignup);
             writer.WriteBoolValue("my_signup", MySignup);
             writer.WriteBoolValue("sequence_signup", SequenceSignup);

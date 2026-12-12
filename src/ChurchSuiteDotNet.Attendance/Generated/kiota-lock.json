@@ -1,6 +1,6 @@
 {
-  "descriptionHash": "CDCFB4C6BFA104034041F499CA36685003B77FD4569FEA2FDBC5BAA19FE843352AEB717430FEC069A9F556B36A9FDE275A5788E0EFBD58F15BA1B36F7B21F5F6",
-  "descriptionLocation": "https://raw.githubusercontent.com/ChurchSuite/churchsuite-api/refs/heads/master/src/attendance.yaml",
+  "descriptionHash": "D16D482E4A1F919932DD2DC81E31798AE0CA87E9D706AB1CFD2E191424EC4EF9C729B321C84B11EDD865D176BCA88AD4458601CD1682475237038B82BBBEE3DB",
+  "descriptionLocation": "../../../specs/attendance.yaml",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.35.0",
   "clientClassName": "AttendanceClient",

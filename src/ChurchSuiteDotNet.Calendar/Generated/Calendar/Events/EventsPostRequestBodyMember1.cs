@@ -26,6 +26,14 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
 #endif
         /// <summary>Date and time the Event ends.</summary>
         public DateTimeOffset? EndsAt { get; set; }
+        /// <summary>A physical or online location for the Event. Sending this object replaces the current location details.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location? Location { get; set; }
+#nullable restore
+#else
+        public global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location Location { get; set; }
+#endif
         /// <summary>The Event&apos;s name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -36,6 +44,14 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
 #endif
         /// <summary>If the Event is part of a sequence, this field should contain the sequence ID from an existing Event in the sequence.</summary>
         public int? SequenceId { get; set; }
+        /// <summary>Send an object to enable sign-up or null to disable it. Sign-up is enabled by default.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_signup_options? SignupOptions { get; set; }
+#nullable restore
+#else
+        public global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_signup_options SignupOptions { get; set; }
+#endif
         /// <summary>Date and time the Event starts.</summary>
         public DateTimeOffset? StartsAt { get; set; }
         /// <summary>The current status of the Event.</summary>
@@ -62,8 +78,10 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
                 { "category_id", n => { CategoryId = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "ends_at", n => { EndsAt = n.GetDateTimeOffsetValue(); } },
+                { "location", n => { Location = n.GetObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location>(global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sequence_id", n => { SequenceId = n.GetIntValue(); } },
+                { "signup_options", n => { SignupOptions = n.GetObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_signup_options>(global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_signup_options.CreateFromDiscriminatorValue); } },
                 { "starts_at", n => { StartsAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_status>(); } },
             };
@@ -79,10 +97,79 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
             writer.WriteIntValue("category_id", CategoryId);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("ends_at", EndsAt);
+            writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location>("location", Location);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("sequence_id", SequenceId);
+            writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_signup_options>("signup_options", SignupOptions);
             writer.WriteDateTimeOffsetValue("starts_at", StartsAt);
             writer.WriteEnumValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_status>("status", Status);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember1"/>, <see cref="global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EventsPostRequestBodyMember1_location : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember1? EventsPostRequestBodyMember1LocationMember1 { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember1 EventsPostRequestBodyMember1LocationMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember2? EventsPostRequestBodyMember1LocationMember2 { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember2 EventsPostRequestBodyMember1LocationMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(EventsPostRequestBodyMember1LocationMember1 != null)
+                {
+                    return EventsPostRequestBodyMember1LocationMember1.GetFieldDeserializers();
+                }
+                else if(EventsPostRequestBodyMember1LocationMember2 != null)
+                {
+                    return EventsPostRequestBodyMember1LocationMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(EventsPostRequestBodyMember1LocationMember1 != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember1>(null, EventsPostRequestBodyMember1LocationMember1);
+                }
+                else if(EventsPostRequestBodyMember1LocationMember2 != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_locationMember2>(null, EventsPostRequestBodyMember1LocationMember2);
+                }
+            }
         }
     }
 }

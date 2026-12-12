@@ -35,7 +35,7 @@ namespace ChurchSuiteDotNet.Rotas.Rotas.Unavailability
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public UnavailabilityRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rotas/unavailability{?child_ids%5B%5D*,contact_ids%5B%5D*,ministry_ids%5B%5D*,order_by*,page*,per_page*,starts_after*,starts_before*}", pathParameters)
+        public UnavailabilityRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rotas/unavailability{?child_ids%5B%5D*,contact_ids%5B%5D*,ministry_ids%5B%5D*,order_by*,page*,per_page*,starts_after*,starts_before*,unavailability_ids%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace ChurchSuiteDotNet.Rotas.Rotas.Unavailability
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public UnavailabilityRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rotas/unavailability{?child_ids%5B%5D*,contact_ids%5B%5D*,ministry_ids%5B%5D*,order_by*,page*,per_page*,starts_after*,starts_before*}", rawUrl)
+        public UnavailabilityRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rotas/unavailability{?child_ids%5B%5D*,contact_ids%5B%5D*,ministry_ids%5B%5D*,order_by*,page*,per_page*,starts_after*,starts_before*,unavailability_ids%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
@@ -203,12 +203,22 @@ namespace ChurchSuiteDotNet.Rotas.Rotas.Unavailability
             /// <summary>Number of items to return per request</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            /// <summary>Only include records that start after this date.</summary>
+            /// <summary>Only include records active after the specified date. The specified date is excluded from the search.</summary>
             [QueryParameter("starts_after")]
             public Date? StartsAfter { get; set; }
-            /// <summary>Only include records that start before this date.</summary>
+            /// <summary>Only include records active before the specified date. The specified date is excluded from the search.</summary>
             [QueryParameter("starts_before")]
             public Date? StartsBefore { get; set; }
+            /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("unavailability_ids%5B%5D")]
+            public int?[]? UnavailabilityIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("unavailability_ids%5B%5D")]
+            public int?[] UnavailabilityIds { get; set; }
+#endif
         }
     }
 }

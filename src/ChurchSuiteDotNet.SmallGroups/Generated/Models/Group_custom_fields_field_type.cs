@@ -7,6 +7,10 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum Group_custom_fields_field_type
     {
+        [EnumMember(Value = "address")]
+        #pragma warning disable CS1591
+        Address,
+        #pragma warning restore CS1591
         [EnumMember(Value = "checkbox")]
         #pragma warning disable CS1591
         Checkbox,

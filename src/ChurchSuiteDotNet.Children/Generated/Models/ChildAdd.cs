@@ -138,6 +138,14 @@ namespace ChurchSuiteDotNet.Children.Models
 #else
         public string Mobile { get; set; }
 #endif
+        /// <summary>Photo/video consent for the Child.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ChurchSuiteDotNet.Children.Models.ChildAdd_photo_video_consent? PhotoVideoConsent { get; set; }
+#nullable restore
+#else
+        public global::ChurchSuiteDotNet.Children.Models.ChildAdd_photo_video_consent PhotoVideoConsent { get; set; }
+#endif
         /// <summary>The Child&apos;s privacy settings. If no data is provided, the default privacy settings will be used.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -208,6 +216,7 @@ namespace ChurchSuiteDotNet.Children.Models
                 { "medical_short", n => { MedicalShort = n.GetStringValue(); } },
                 { "middle_name", n => { MiddleName = n.GetStringValue(); } },
                 { "mobile", n => { Mobile = n.GetStringValue(); } },
+                { "photo_video_consent", n => { PhotoVideoConsent = n.GetObjectValue<global::ChurchSuiteDotNet.Children.Models.ChildAdd_photo_video_consent>(global::ChurchSuiteDotNet.Children.Models.ChildAdd_photo_video_consent.CreateFromDiscriminatorValue); } },
                 { "privacy", n => { Privacy = n.GetObjectValue<global::ChurchSuiteDotNet.Children.Models.ChildAdd_privacy>(global::ChurchSuiteDotNet.Children.Models.ChildAdd_privacy.CreateFromDiscriminatorValue); } },
                 { "school", n => { School = n.GetStringValue(); } },
                 { "school_year_offset", n => { SchoolYearOffset = n.GetIntValue(); } },
@@ -239,6 +248,7 @@ namespace ChurchSuiteDotNet.Children.Models
             writer.WriteStringValue("medical_short", MedicalShort);
             writer.WriteStringValue("middle_name", MiddleName);
             writer.WriteStringValue("mobile", Mobile);
+            writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.ChildAdd_photo_video_consent>("photo_video_consent", PhotoVideoConsent);
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.ChildAdd_privacy>("privacy", Privacy);
             writer.WriteStringValue("school", School);
             writer.WriteIntValue("school_year_offset", SchoolYearOffset);
@@ -246,7 +256,7 @@ namespace ChurchSuiteDotNet.Children.Models
             writer.WriteCollectionOfPrimitiveValues<int?>("site_ids", SiteIds);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember1"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember2"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember3"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember4"/>
+        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember1"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember2"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember3"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember4"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember5"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ChildAdd_custom_fields : IComposedTypeWrapper, IParsable
@@ -283,6 +293,14 @@ namespace ChurchSuiteDotNet.Children.Models
 #else
             public global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember4 ChildAddCustomFieldsMember4 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember5? ChildAddCustomFieldsMember5 { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember5 ChildAddCustomFieldsMember5 { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -317,6 +335,10 @@ namespace ChurchSuiteDotNet.Children.Models
                 {
                     return ChildAddCustomFieldsMember4.GetFieldDeserializers();
                 }
+                else if(ChildAddCustomFieldsMember5 != null)
+                {
+                    return ChildAddCustomFieldsMember5.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -341,6 +363,10 @@ namespace ChurchSuiteDotNet.Children.Models
                 else if(ChildAddCustomFieldsMember4 != null)
                 {
                     writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember4>(null, ChildAddCustomFieldsMember4);
+                }
+                else if(ChildAddCustomFieldsMember5 != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.ChildAdd_custom_fieldsMember5>(null, ChildAddCustomFieldsMember5);
                 }
             }
         }

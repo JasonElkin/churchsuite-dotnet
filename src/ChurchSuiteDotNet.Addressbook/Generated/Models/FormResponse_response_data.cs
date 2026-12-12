@@ -57,13 +57,15 @@ namespace ChurchSuiteDotNet.Addressbook.Models
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data.FormResponse_response_data_value>("value", Value);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="Date"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember1"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember2"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember3"/>, <see cref="int"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember4&gt;, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember5&gt;, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember6&gt;, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember7&gt;
+        /// Composed type wrapper for classes <see cref="Date"/>, <see cref="double"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember1"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember2"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember3"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember4&gt;, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember5&gt;, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember6&gt;, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember7&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FormResponse_response_data_value : IComposedTypeWrapper, IParsable
         {
             /// <summary>Composed type representation for type <see cref="Date"/></summary>
             public Date? DateOnly { get; set; }
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
             /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -120,8 +122,6 @@ namespace ChurchSuiteDotNet.Addressbook.Models
 #else
             public List<global::ChurchSuiteDotNet.Addressbook.Models.FormResponse_response_data_valueMember7> FormResponseResponseDataValueMember7 { get; set; }
 #endif
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -144,9 +144,9 @@ namespace ChurchSuiteDotNet.Addressbook.Models
                 {
                     result.DateOnly = dateOnlyValue;
                 }
-                else if(parseNode.GetIntValue() is int integerValue)
+                else if(parseNode.GetDoubleValue() is double doubleValue)
                 {
-                    result.Integer = integerValue;
+                    result.Double = doubleValue;
                 }
                 else if(parseNode.GetStringValue() is string stringValue)
                 {
@@ -213,9 +213,9 @@ namespace ChurchSuiteDotNet.Addressbook.Models
                 {
                     writer.WriteDateValue(null, DateOnly);
                 }
-                else if(Integer != null)
+                else if(Double != null)
                 {
-                    writer.WriteIntValue(null, Integer);
+                    writer.WriteDoubleValue(null, Double);
                 }
                 else if(String != null)
                 {

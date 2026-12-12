@@ -1,6 +1,6 @@
 {
-  "descriptionHash": "8656380AAB4D8CD376F1B704188DE2D1F82E6A88EE5E2CE7A82A2830C8C7CCA3545E1C0257E4BFB9566BC2137EF42AE31F36C38ED5D6E437F47994EEF421EBD3",
-  "descriptionLocation": "https://raw.githubusercontent.com/ChurchSuite/churchsuite-api/refs/heads/master/src/network.yaml",
+  "descriptionHash": "BA5925907AC281E2212830418AD3186439FB442BBD2B44996CACE834573E838A57799AE32279088630EA7A4F978026B7FB06F11D8B7BF222901F0F7BF56D91DE",
+  "descriptionLocation": "../../../specs/network.yaml",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.35.0",
   "clientClassName": "NetworkClient",

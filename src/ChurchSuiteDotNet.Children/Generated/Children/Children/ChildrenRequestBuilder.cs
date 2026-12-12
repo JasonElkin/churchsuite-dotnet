@@ -35,7 +35,7 @@ namespace ChurchSuiteDotNet.Children.Children.Children
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChildrenRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/children/children{?address_visible*,email_visible*,group_ids%5B%5D*,mobile_visible*,name_visible*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*}", pathParameters)
+        public ChildrenRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/children/children{?address_visible*,child_ids%5B%5D*,email_visible*,group_ids%5B%5D*,mobile_visible*,name_visible*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace ChurchSuiteDotNet.Children.Children.Children
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChildrenRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/children/children{?address_visible*,email_visible*,group_ids%5B%5D*,mobile_visible*,name_visible*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*}", rawUrl)
+        public ChildrenRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/children/children{?address_visible*,child_ids%5B%5D*,email_visible*,group_ids%5B%5D*,mobile_visible*,name_visible*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
@@ -165,6 +165,16 @@ namespace ChurchSuiteDotNet.Children.Children.Children
             /// <summary>Filter records to those matching marked as having their address visible in My ChurchSuite.</summary>
             [QueryParameter("address_visible")]
             public bool? AddressVisible { get; set; }
+            /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("child_ids%5B%5D")]
+            public int?[]? ChildIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("child_ids%5B%5D")]
+            public int?[] ChildIds { get; set; }
+#endif
             /// <summary>Filter records to those matching marked as having their email visible in My ChurchSuite.</summary>
             [QueryParameter("email_visible")]
             public bool? EmailVisible { get; set; }

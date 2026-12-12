@@ -35,7 +35,7 @@ namespace ChurchSuiteDotNet.Giving.Giving.Givers
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public GiversRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/giving/givers{?order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*}", pathParameters)
+        public GiversRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/giving/givers{?giver_ids%5B%5D*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace ChurchSuiteDotNet.Giving.Giving.Givers
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public GiversRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/giving/givers{?order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*}", rawUrl)
+        public GiversRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/giving/givers{?giver_ids%5B%5D*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*,tag_ids%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
@@ -76,6 +76,39 @@ namespace ChurchSuiteDotNet.Giving.Giving.Givers
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversGetResponse>(requestInfo, global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Create a single giver with the provided settings.
+        /// </summary>
+        /// <returns>A <see cref="global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversPostResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::ChurchSuiteDotNet.Giving.Models.Givers400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::ChurchSuiteDotNet.Giving.Models.Givers401Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::ChurchSuiteDotNet.Giving.Models.Givers403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::ChurchSuiteDotNet.Giving.Models.Givers409Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::ChurchSuiteDotNet.Giving.Models.Givers429Error">When receiving a 429 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversPostResponse?> PostAsync(global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder.GiversPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversPostResponse> PostAsync(global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder.GiversPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::ChurchSuiteDotNet.Giving.Models.Givers400Error.CreateFromDiscriminatorValue },
+                { "401", global::ChurchSuiteDotNet.Giving.Models.Givers401Error.CreateFromDiscriminatorValue },
+                { "403", global::ChurchSuiteDotNet.Giving.Models.Givers403Error.CreateFromDiscriminatorValue },
+                { "409", global::ChurchSuiteDotNet.Giving.Models.Givers409Error.CreateFromDiscriminatorValue },
+                { "429", global::ChurchSuiteDotNet.Giving.Models.Givers429Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversPostResponse>(requestInfo, global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Returns a list of givers.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -95,6 +128,28 @@ namespace ChurchSuiteDotNet.Giving.Giving.Givers
             return requestInfo;
         }
         /// <summary>
+        /// Create a single giver with the provided settings.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder.GiversPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder.GiversPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder"/></returns>
@@ -104,11 +159,96 @@ namespace ChurchSuiteDotNet.Giving.Giving.Givers
             return new global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Giving.Models.GiverAddContact"/>, <see cref="global::ChurchSuiteDotNet.Giving.Models.GiverAddNonContact"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GiversPostRequestBody : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Giving.Models.GiverAddContact"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Giving.Models.GiverAddContact? GiverAddContact { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Giving.Models.GiverAddContact GiverAddContact { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Giving.Models.GiverAddNonContact"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Giving.Models.GiverAddNonContact? GiverAddNonContact { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Giving.Models.GiverAddNonContact GiverAddNonContact { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder.GiversPostRequestBody"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder.GiversPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::ChurchSuiteDotNet.Giving.Giving.Givers.GiversRequestBuilder.GiversPostRequestBody();
+                if("GiverAddContact".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.GiverAddContact = new global::ChurchSuiteDotNet.Giving.Models.GiverAddContact();
+                }
+                else if("GiverAddNonContact".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.GiverAddNonContact = new global::ChurchSuiteDotNet.Giving.Models.GiverAddNonContact();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(GiverAddContact != null)
+                {
+                    return GiverAddContact.GetFieldDeserializers();
+                }
+                else if(GiverAddNonContact != null)
+                {
+                    return GiverAddNonContact.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(GiverAddContact != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Giving.Models.GiverAddContact>(null, GiverAddContact);
+                }
+                else if(GiverAddNonContact != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Giving.Models.GiverAddNonContact>(null, GiverAddNonContact);
+                }
+            }
+        }
+        /// <summary>
         /// Returns a list of givers.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class GiversRequestBuilderGetQueryParameters 
         {
+            /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("giver_ids%5B%5D")]
+            public int?[]? GiverIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("giver_ids%5B%5D")]
+            public int?[] GiverIds { get; set; }
+#endif
             /// <summary>Order records by the specified field and sort direction.</summary>
             [QueryParameter("order_by")]
             public global::ChurchSuiteDotNet.Giving.Giving.Givers.GetOrder_byQueryParameterType? OrderBy { get; set; }

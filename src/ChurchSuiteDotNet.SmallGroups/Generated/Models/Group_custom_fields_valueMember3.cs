@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace ChurchSuiteDotNet.SmallGroups.Models
 {
+    /// <summary>
+    /// An array of objects which contains the UUIDs of the selected responses for a checkbox field. If no checkboxes are selected an empty array will be returned.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class Group_custom_fields_valueMember3 : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }

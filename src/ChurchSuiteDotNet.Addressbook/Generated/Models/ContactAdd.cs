@@ -253,7 +253,7 @@ namespace ChurchSuiteDotNet.Addressbook.Models
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember1"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember2"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember3"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember4"/>
+        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember1"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember2"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember3"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember4"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember5"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ContactAdd_custom_fields : IComposedTypeWrapper, IParsable
@@ -290,6 +290,14 @@ namespace ChurchSuiteDotNet.Addressbook.Models
 #else
             public global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember4 ContactAddCustomFieldsMember4 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember5? ContactAddCustomFieldsMember5 { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember5 ContactAddCustomFieldsMember5 { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -324,6 +332,10 @@ namespace ChurchSuiteDotNet.Addressbook.Models
                 {
                     return ContactAddCustomFieldsMember4.GetFieldDeserializers();
                 }
+                else if(ContactAddCustomFieldsMember5 != null)
+                {
+                    return ContactAddCustomFieldsMember5.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -348,6 +360,10 @@ namespace ChurchSuiteDotNet.Addressbook.Models
                 else if(ContactAddCustomFieldsMember4 != null)
                 {
                     writer.WriteObjectValue<global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember4>(null, ContactAddCustomFieldsMember4);
+                }
+                else if(ContactAddCustomFieldsMember5 != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Addressbook.Models.ContactAdd_custom_fieldsMember5>(null, ContactAddCustomFieldsMember5);
                 }
             }
         }

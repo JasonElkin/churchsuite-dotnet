@@ -1,6 +1,6 @@
 {
-  "descriptionHash": "91BC795A0A5921D151786F5CF4BD0C9DBADB1211EAD3150AE5B0C9E662B3D74075C1D449F1E080C54CC53618A66E99CBEE0B7CD961BDDB1035B0AD49447E0976",
-  "descriptionLocation": "https://raw.githubusercontent.com/ChurchSuite/churchsuite-api/refs/heads/master/src/smallgroups.yaml",
+  "descriptionHash": "25926DB19D4BB1A5CD679DEC2C4008833D655FE7BACE2D15CE8395C4E5F9D972F5AE623C9E84BCFAD10376EA8B1F3EBDE7ADE1467615B46240DA145160D69108",
+  "descriptionLocation": "../../../specs/smallgroups.yaml",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.35.0",
   "clientClassName": "SmallGroupsClient",

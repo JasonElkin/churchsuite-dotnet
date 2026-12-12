@@ -34,13 +34,14 @@ namespace ChurchSuiteDotNet.Bookings.Bookings.Prices
         {
         }
         /// <summary>
-        /// Returns a list of flows, sorted by start_at date.
+        /// Returns a list of prices, sorted by their starts_at date.
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Bookings.Bookings.Prices.PricesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::ChurchSuiteDotNet.Bookings.Models.Prices400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Bookings.Models.Prices401Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::ChurchSuiteDotNet.Bookings.Models.Prices403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Bookings.Models.Prices429Error">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -56,12 +57,13 @@ namespace ChurchSuiteDotNet.Bookings.Bookings.Prices
             {
                 { "400", global::ChurchSuiteDotNet.Bookings.Models.Prices400Error.CreateFromDiscriminatorValue },
                 { "401", global::ChurchSuiteDotNet.Bookings.Models.Prices401Error.CreateFromDiscriminatorValue },
+                { "403", global::ChurchSuiteDotNet.Bookings.Models.Prices403Error.CreateFromDiscriminatorValue },
                 { "429", global::ChurchSuiteDotNet.Bookings.Models.Prices429Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Bookings.Bookings.Prices.PricesGetResponse>(requestInfo, global::ChurchSuiteDotNet.Bookings.Bookings.Prices.PricesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of flows, sorted by start_at date.
+        /// Returns a list of prices, sorted by their starts_at date.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,7 +91,7 @@ namespace ChurchSuiteDotNet.Bookings.Bookings.Prices
             return new global::ChurchSuiteDotNet.Bookings.Bookings.Prices.PricesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of flows, sorted by start_at date.
+        /// Returns a list of prices, sorted by their starts_at date.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PricesRequestBuilderGetQueryParameters 
