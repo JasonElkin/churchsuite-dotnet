@@ -100,6 +100,10 @@ try {
         "bump=$bump" | Add-Content $env:GITHUB_OUTPUT
         "breaking=$($breaking -join ',')" | Add-Content $env:GITHUB_OUTPUT
     }
+
+    # A failing pack is how Get-CompatErrors detects API changes, so the last one leaves $LASTEXITCODE at 1.
+    # Actions ends pwsh steps with `exit $LASTEXITCODE`, which would fail the step after a successful run.
+    $global:LASTEXITCODE = 0
 }
 finally {
     Pop-Location
