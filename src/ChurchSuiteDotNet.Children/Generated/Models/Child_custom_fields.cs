@@ -60,11 +60,19 @@ namespace ChurchSuiteDotNet.Children.Models
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.Child_custom_fields.Child_custom_fields_value>("value", Value);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember1"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember3"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember2&gt;
+        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Children.Models.Address"/>, <see cref="global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember1"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember2&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Child_custom_fields_value : IComposedTypeWrapper, IParsable
         {
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Children.Models.Address"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Children.Models.Address? Address { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Children.Models.Address Address { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,14 +88,6 @@ namespace ChurchSuiteDotNet.Children.Models
 #nullable restore
 #else
             public List<global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember2> ChildCustomFieldsValueMember2 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember3"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember3? ChildCustomFieldsValueMember3 { get; set; }
-#nullable restore
-#else
-            public global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember3 ChildCustomFieldsValueMember3 { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -123,13 +123,13 @@ namespace ChurchSuiteDotNet.Children.Models
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(ChildCustomFieldsValueMember1 != null)
+                if(Address != null)
+                {
+                    return Address.GetFieldDeserializers();
+                }
+                else if(ChildCustomFieldsValueMember1 != null)
                 {
                     return ChildCustomFieldsValueMember1.GetFieldDeserializers();
-                }
-                else if(ChildCustomFieldsValueMember3 != null)
-                {
-                    return ChildCustomFieldsValueMember3.GetFieldDeserializers();
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -140,13 +140,13 @@ namespace ChurchSuiteDotNet.Children.Models
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(ChildCustomFieldsValueMember1 != null)
+                if(Address != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.Address>(null, Address);
+                }
+                else if(ChildCustomFieldsValueMember1 != null)
                 {
                     writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember1>(null, ChildCustomFieldsValueMember1);
-                }
-                else if(ChildCustomFieldsValueMember3 != null)
-                {
-                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Children.Models.Child_custom_fields_valueMember3>(null, ChildCustomFieldsValueMember3);
                 }
                 else if(String != null)
                 {

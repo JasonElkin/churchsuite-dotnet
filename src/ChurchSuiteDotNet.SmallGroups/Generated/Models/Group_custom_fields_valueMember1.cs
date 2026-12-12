@@ -8,13 +8,71 @@ using System;
 namespace ChurchSuiteDotNet.SmallGroups.Models
 {
     /// <summary>
-    /// The UUID of the selected response for a radio or select field.
+    /// A street Address.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Group_custom_fields_valueMember1 : IParsable
     {
-        /// <summary>The UUID</summary>
-        public Guid? Id { get; set; }
+        /// <summary>The city of the Address</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? City { get; set; }
+#nullable restore
+#else
+        public string City { get; set; }
+#endif
+        /// <summary>The country of the Address, in ISO3166 alpha 2 format</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Country { get; set; }
+#nullable restore
+#else
+        public string Country { get; set; }
+#endif
+        /// <summary>The county of the Address</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? County { get; set; }
+#nullable restore
+#else
+        public string County { get; set; }
+#endif
+        /// <summary>The latitude of the Address, to 6 decimal places</summary>
+        public float? Latitude { get; set; }
+        /// <summary>The first line of the Address</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Line1 { get; set; }
+#nullable restore
+#else
+        public string Line1 { get; set; }
+#endif
+        /// <summary>The second line of the Address</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Line2 { get; set; }
+#nullable restore
+#else
+        public string Line2 { get; set; }
+#endif
+        /// <summary>The third line of the Address</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Line3 { get; set; }
+#nullable restore
+#else
+        public string Line3 { get; set; }
+#endif
+        /// <summary>The longitude of the Address, to 6 decimal places</summary>
+        public float? Longitude { get; set; }
+        /// <summary>The postcode of the Address</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Postcode { get; set; }
+#nullable restore
+#else
+        public string Postcode { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -33,7 +91,15 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "id", n => { Id = n.GetGuidValue(); } },
+                { "city", n => { City = n.GetStringValue(); } },
+                { "country", n => { Country = n.GetStringValue(); } },
+                { "county", n => { County = n.GetStringValue(); } },
+                { "latitude", n => { Latitude = n.GetFloatValue(); } },
+                { "line_1", n => { Line1 = n.GetStringValue(); } },
+                { "line_2", n => { Line2 = n.GetStringValue(); } },
+                { "line_3", n => { Line3 = n.GetStringValue(); } },
+                { "longitude", n => { Longitude = n.GetFloatValue(); } },
+                { "postcode", n => { Postcode = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -43,7 +109,15 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteGuidValue("id", Id);
+            writer.WriteStringValue("city", City);
+            writer.WriteStringValue("country", Country);
+            writer.WriteStringValue("county", County);
+            writer.WriteFloatValue("latitude", Latitude);
+            writer.WriteStringValue("line_1", Line1);
+            writer.WriteStringValue("line_2", Line2);
+            writer.WriteStringValue("line_3", Line3);
+            writer.WriteFloatValue("longitude", Longitude);
+            writer.WriteStringValue("postcode", Postcode);
         }
     }
 }

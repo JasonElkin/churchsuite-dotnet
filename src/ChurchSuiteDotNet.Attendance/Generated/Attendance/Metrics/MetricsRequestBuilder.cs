@@ -34,7 +34,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Metrics
         {
         }
         /// <summary>
-        /// Returns a list of metrics, sorted alphabetically by order.
+        /// Returns a list of metrics, sorted by their order property in alphabetical order.
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Attendance.Attendance.Metrics.MetricsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Metrics
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Attendance.Attendance.Metrics.MetricsGetResponse>(requestInfo, global::ChurchSuiteDotNet.Attendance.Attendance.Metrics.MetricsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of metrics, sorted alphabetically by order.
+        /// Returns a list of metrics, sorted by their order property in alphabetical order.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,7 +91,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Metrics
             return new global::ChurchSuiteDotNet.Attendance.Attendance.Metrics.MetricsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of metrics, sorted alphabetically by order.
+        /// Returns a list of metrics, sorted by their order property in alphabetical order.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MetricsRequestBuilderGetQueryParameters 

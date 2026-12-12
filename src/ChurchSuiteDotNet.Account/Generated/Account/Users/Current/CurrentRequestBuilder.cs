@@ -40,6 +40,7 @@ namespace ChurchSuiteDotNet.Account.Account.Users.Current
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::ChurchSuiteDotNet.Account.Models.Current401Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::ChurchSuiteDotNet.Account.Models.Current403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Account.Models.Current429Error">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,6 +55,7 @@ namespace ChurchSuiteDotNet.Account.Account.Users.Current
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::ChurchSuiteDotNet.Account.Models.Current401Error.CreateFromDiscriminatorValue },
+                { "403", global::ChurchSuiteDotNet.Account.Models.Current403Error.CreateFromDiscriminatorValue },
                 { "429", global::ChurchSuiteDotNet.Account.Models.Current429Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Account.Account.Users.Current.CurrentGetResponse>(requestInfo, global::ChurchSuiteDotNet.Account.Account.Users.Current.CurrentGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);

@@ -162,7 +162,7 @@ namespace ChurchSuiteDotNet.Addressbook.Addressbook.Flow_stages
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Flow_stagesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.</summary>
+            /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.  In the addressbook flows are a &quot;contact-processing&quot; tool. They are split into stages, in each stage there are defined set of preset Actions to be processed as each person becomes due.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("flow_ids%5B%5D")]

@@ -1,6 +1,6 @@
 openapi: 3.2.0
 info:
-  version: 2.112.8
+  version: 2.122.0
   title: Calendar Module
   description: Manage events, sign-ups and staff leave across your account.
   termsOfService: https://churchsuite.com/terms-of-service/
@@ -87,7 +87,12 @@ paths:
     get:
       summary: Get a category
       description: Retrieve a single category identified by ID.
-      operationId: get_category
+      x-mcp:
+        description: >-
+          Use to get the calendar category with this ID. A category groups
+          related events. For events in a category, use `list_events` with
+          `category_ids[]`.
+      operationId: get_calendar_category
       security:
         - oauth_token:
             - full_access
@@ -121,7 +126,11 @@ paths:
       description: >-
         Delete a single category identified by ID. When a category is deleted,
         all events linked must be transferred to another category.
-      operationId: delete_category
+      x-mcp:
+        description: >-
+          Use to delete the calendar category with this ID. Linked events must
+          move to another category before deletion.
+      operationId: delete_calendar_category
       parameters:
         - in: query
           name: replacement_id
@@ -159,7 +168,12 @@ paths:
     put:
       summary: Update a category
       description: Update a single category identified by ID.
-      operationId: edit_category
+      x-mcp:
+        description: >-
+          Use to update the calendar category with this ID using the request
+          fields. For events in a category, use `list_events` with
+          `category_ids[]`.
+      operationId: edit_calendar_category
       requestBody:
         required: true
         content:
@@ -202,7 +216,12 @@ paths:
     get:
       summary: List categories
       description: Returns a list of categories, sorted alphabetically by name.
-      operationId: list_categories
+      x-mcp:
+        description: >-
+          Use `status` or `q` to select calendar categories. A category groups
+          related events. For events in a category, use `list_events` with
+          `category_ids[]`.
+      operationId: list_calendar_categories
       parameters:
         - $ref: '#/components/parameters/PaginationPage'
         - $ref: '#/components/parameters/PaginationPerPage'
@@ -262,7 +281,12 @@ paths:
     post:
       summary: Create a category
       description: Create a category with the provided settings.
-      operationId: create_category
+      x-mcp:
+        description: >-
+          Use to create a calendar category with the request fields. A category
+          groups related events. For events in a category, use `list_events`
+          with `category_ids[]`.
+      operationId: create_calendar_category
       requestBody:
         required: true
         content:
@@ -289,15 +313,15 @@ paths:
                 additionalProperties: false
           links:
             EditCategoryByID:
-              operationId: edit_category
+              operationId: edit_calendar_category
               parameters:
                 id: $response.body#/data/id
             GetCategoryByID:
-              operationId: get_category
+              operationId: get_calendar_category
               parameters:
                 id: $response.body#/data/id
             DeleteCategoryByID:
-              operationId: delete_category
+              operationId: delete_calendar_category
               parameters:
                 id: $response.body#/data/id
         '400':
@@ -325,6 +349,11 @@ paths:
     get:
       summary: Get an event
       description: Retrieve a single event identified by ID.
+      x-mcp:
+        description: >-
+          Use to get the event with this ID. An event is a calendar entry for
+          your organisation. For event sign-ups, use `list_event_signups` with
+          `event_id`. For tickets, use `list_event_tickets` with `event_id`.
       operationId: get_event
       security:
         - oauth_token:
@@ -359,6 +388,8 @@ paths:
     delete:
       summary: Delete an event
       description: Delete a single event identified by ID.
+      x-mcp:
+        description: Use to delete the event with this ID.
       operationId: delete_event
       security:
         - oauth_token:
@@ -383,6 +414,11 @@ paths:
     put:
       summary: Update an event
       description: Update a single event identified by ID.
+      x-mcp:
+        description: >-
+          Use to update the event with this ID using the request fields. For
+          event sign-ups, use `list_event_signups` with `event_id`. For tickets,
+          use `list_event_tickets` with `event_id`.
       operationId: edit_event
       requestBody:
         required: true
@@ -439,6 +475,81 @@ paths:
                       type: integer
                       description: The Event's category ID.
                       example: 25
+                      minimum: 1
+                    signup_options:
+                      description: >-
+                        Send an object to enable sign-up and update the supplied
+                        settings, or null to disable sign-up. Omit to keep the
+                        current settings.
+                      type: &ref_0
+                        - object
+                        - 'null'
+                      properties: &ref_1
+                        capacity:
+                          type:
+                            - integer
+                            - 'null'
+                          minimum: 0
+                          maximum: 99999
+                          description: >-
+                            The maximum number of people who can sign up. Use
+                            null to clear the limit.
+                          example: 200
+                        sequence_signup:
+                          type: boolean
+                          description: >-
+                            For an Event in a sequence, save sign-ups against
+                            the sequence.
+                          example: true
+                        my_signup:
+                          type: boolean
+                          description: Whether this Event can be signed up to in My.
+                          example: true
+                        embed_signup:
+                          type: boolean
+                          description: >-
+                            Whether this Event can be signed up to in Embed and
+                            Connect.
+                          example: true
+                        allow_cancel:
+                          type: boolean
+                          description: Whether a person can cancel a sign-up to this Event.
+                          example: true
+                        confirmation_email:
+                          type: object
+                          description: Confirmation email details.
+                          properties:
+                            sender_email:
+                              type: string
+                              format: email
+                              description: >-
+                                The sender's email address for the confirmation
+                                email.
+                              example: admin@kingshopechurch.co.uk
+                            sender_name:
+                              type: string
+                              description: The sender's name for the confirmation email.
+                              example: Kings Hope Booking
+                            subject:
+                              type: string
+                              description: The subject for the confirmation email.
+                              example: You're booked!
+                            body:
+                              type: string
+                              description: The html body for the confirmation email.
+                              example: >-
+                                <div>Dear ::first_name::,</div>
+                                <div>&nbsp;</div> <div>Here are your
+                                details!</div>
+                          required:
+                            - sender_email
+                            - sender_name
+                            - subject
+                            - body
+                          additionalProperties: false
+                      additionalProperties: false
+                    location:
+                      $ref: '#/paths/~1calendar~1events/post/requestBody/content/application~1json/schema/oneOf/0/properties/location'
                     all_sites:
                       type: boolean
                       description: Whether the Event belongs to All Sites.
@@ -500,6 +611,16 @@ paths:
                       type: integer
                       description: The Event's category ID.
                       example: 25
+                    signup_options:
+                      description: >-
+                        Send an object to enable sign-up and update the supplied
+                        settings, or null to disable sign-up. Omit to keep the
+                        current settings.
+                      type: *ref_0
+                      properties: *ref_1
+                      additionalProperties: false
+                    location:
+                      $ref: '#/paths/~1calendar~1events/post/requestBody/content/application~1json/schema/oneOf/0/properties/location'
                     all_sites:
                       type: boolean
                       description: Whether the Event belongs to All Sites.
@@ -558,8 +679,26 @@ paths:
     get:
       summary: List events
       description: Returns a list of events.
+      x-mcp:
+        description: >-
+          Use `site_ids[]`, `category_ids[]`, `q`, `sequence_id`,
+          `starts_after`, `starts_before`, or `status` to select events. Each
+          result describes a calendar event. For event sign-ups, use
+          `list_event_signups` with `event_id`. For tickets, use
+          `list_event_tickets` with `event_id`.
       operationId: list_events
       parameters:
+        - in: query
+          name: event_ids[]
+          description: >-
+            Filter records to those matching values in the provided array. This
+            filter uses the logical OR operator.
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int32
+              minimum: 1
         - $ref: '#/components/parameters/PaginationPage'
         - $ref: '#/components/parameters/PaginationPerPage'
         - $ref: '#/components/parameters/SiteIds'
@@ -682,6 +821,11 @@ paths:
     post:
       summary: Create an event
       description: Create an event with the provided settings.
+      x-mcp:
+        description: >-
+          Use to create a calendar event with the request fields. For event
+          sign-ups, use `list_event_signups` with `event_id`. For tickets, use
+          `list_event_tickets` with `event_id`.
       operationId: create_event
       requestBody:
         required: true
@@ -738,6 +882,65 @@ paths:
                       type: integer
                       description: The Event's category ID.
                       example: 25
+                      minimum: 1
+                    signup_options:
+                      description: >-
+                        Send an object to enable sign-up or null to disable it.
+                        Sign-up is enabled by default.
+                      type: *ref_0
+                      properties: *ref_1
+                      additionalProperties: false
+                    location:
+                      description: >-
+                        A physical or online location for the Event. Sending
+                        this object replaces the current location details.
+                      oneOf:
+                        - title: Online location
+                          type: object
+                          properties:
+                            type:
+                              type: string
+                              const: online
+                            name:
+                              type: string
+                              description: The name of the online location.
+                              maxLength: 100
+                              example: Zoom
+                            url:
+                              type: string
+                              description: The HTTP or HTTPS link for the online location.
+                              format: uri
+                              pattern: ^[Hh][Tt][Tt][Pp][Ss]?://
+                              maxLength: 250
+                              example: https://zoom.us/j/123456789
+                          required:
+                            - type
+                            - name
+                            - url
+                          additionalProperties: false
+                        - title: Physical location
+                          type: object
+                          properties:
+                            type:
+                              type: string
+                              const: physical
+                            name:
+                              type: string
+                              description: The name of the physical location.
+                              maxLength: 100
+                              example: Community Hall
+                            address:
+                              type: string
+                              description: >-
+                                The address or postcode of the physical
+                                location.
+                              maxLength: 100
+                              example: NG1 1PR
+                          required:
+                            - type
+                            - name
+                            - address
+                          additionalProperties: false
                     all_sites:
                       type: boolean
                       description: Whether the Event belongs to All Sites.
@@ -797,6 +1000,15 @@ paths:
                       type: integer
                       description: The Event's category ID.
                       example: 25
+                    signup_options:
+                      description: >-
+                        Send an object to enable sign-up or null to disable it.
+                        Sign-up is enabled by default.
+                      type: *ref_0
+                      properties: *ref_1
+                      additionalProperties: false
+                    location:
+                      $ref: '#/paths/~1calendar~1events/post/requestBody/content/application~1json/schema/oneOf/0/properties/location'
                     all_sites:
                       type: boolean
                       description: Whether the Event belongs to All Sites.
@@ -880,6 +1092,11 @@ paths:
     get:
       summary: List event notes
       description: Returns a list of event notes, sorted by pinned, created_at.
+      x-mcp:
+        description: >-
+          Use to list notes for the event with this ID. Each note records an
+          observation, comment, or update about the event. For the event record,
+          use `get_event`.
       operationId: list_event_notes
       security:
         - oauth_token:
@@ -916,6 +1133,10 @@ paths:
     post:
       summary: Create an event note
       description: Create a Note against an Event in the Calendar module.
+      x-mcp:
+        description: >-
+          Use to add a note to the event with this ID using the request fields.
+          For the event record, use `get_event`.
       operationId: create_event_note
       requestBody:
         required: true
@@ -966,7 +1187,12 @@ paths:
     get:
       summary: Get an invite
       description: Retrieve a single invite identified by ID.
-      operationId: get_invite
+      x-mcp:
+        description: >-
+          Use to get the invite with this ID. An invite records an invitation to
+          an event for a contact or child and its status. For sign-up records,
+          use `list_event_signups` with `event_id`.
+      operationId: get_event_invite
       security:
         - oauth_token:
             - full_access
@@ -999,7 +1225,13 @@ paths:
     get:
       summary: List invites
       description: Returns a list of invites for an event, sorted by modified_at.
-      operationId: list_invites
+      x-mcp:
+        description: >-
+          Use `child_ids[]`, `contact_ids[]`, `event_ids[]`, `statuses[]`, or
+          `q` to select invites. Each invite records an invitation to an event
+          for a contact or child and its status. For sign-up records, use
+          `list_event_signups` with `event_id`.
+      operationId: list_event_invites
       parameters:
         - in: query
           name: child_ids[]
@@ -1109,6 +1341,11 @@ paths:
     get:
       summary: Get a label
       description: Retrieve a single label identified by ID.
+      x-mcp:
+        description: >-
+          Use to get the calendar label with this ID. Labels further categorise
+          events. For links between labels and events, use
+          `list_calendar_label_resources` with `label_ids[]`.
       operationId: get_calendar_label
       security:
         - oauth_token:
@@ -1144,6 +1381,11 @@ paths:
         Delete a single label identified by ID. Label responses will be deleted
         from all events. Module settings that reference this label will be
         affected. Embedded lists of events may be affected.
+      x-mcp:
+        description: >-
+          Use to delete the calendar label with this ID. This deletes its
+          responses from all events and affects module settings that reference
+          it. Embedded event lists may also change.
       operationId: delete_calendar_label
       security:
         - oauth_token:
@@ -1166,6 +1408,11 @@ paths:
     put:
       summary: Update a label
       description: Update a single label identified by ID.
+      x-mcp:
+        description: >-
+          Use to update the calendar label with this ID using the request
+          fields. Labels further categorise events. For links between labels and
+          events, use `list_calendar_label_resources` with `label_ids[]`.
       operationId: edit_calendar_label
       requestBody:
         required: true
@@ -1207,6 +1454,11 @@ paths:
     get:
       summary: List labels
       description: Returns a list of labels, sorted by their order property.
+      x-mcp:
+        description: >-
+          Use `q` to select calendar labels by name. Labels further categorise
+          events. For links between labels and events, use
+          `list_calendar_label_resources` with `label_ids[]`.
       operationId: list_calendar_labels
       parameters:
         - $ref: '#/components/parameters/PaginationPage'
@@ -1257,6 +1509,10 @@ paths:
     post:
       summary: Create a label
       description: Create a label with the provided settings.
+      x-mcp:
+        description: >-
+          Use to create a calendar label with the request fields. Labels further
+          categorise events. Creating a label does not link it to events.
       operationId: create_calendar_label
       requestBody:
         required: true
@@ -1298,6 +1554,12 @@ paths:
     get:
       summary: List label resources
       description: Returns a list of label resources
+      x-mcp:
+        description: >-
+          Use `label_ids[]` or `event_ids[]` to select label resources. Each
+          resource links a label to an event and records its selected options.
+          For event records, use `get_event` or `list_events`. For label
+          definitions, use `list_calendar_labels`.
       operationId: list_calendar_label_resources
       parameters:
         - $ref: '#/components/parameters/PaginationPage'
@@ -1370,7 +1632,11 @@ paths:
     delete:
       summary: Delete a sign-up
       description: Delete a single sign-up identified by an ID.
-      operationId: delete_calendar_signup
+      x-mcp:
+        description: >-
+          Use to delete the sign-up with this ID. A sign-up records a person's
+          request to attend an event.
+      operationId: delete_event_signup
       security:
         - oauth_token:
             - full_access
@@ -1394,7 +1660,13 @@ paths:
     put:
       summary: Update a sign-up
       description: Update a single sign-up identified by ID.
-      operationId: edit_calendar_signup
+      x-mcp:
+        description: >-
+          Use to update the sign-up with this ID using the request fields. A
+          sign-up records a person's request to attend an event. For the event
+          record, use `get_event`. If the sign-up is linked to a contact or
+          child, use `get_contact` or `get_child` for that person's record.
+      operationId: edit_event_signup
       requestBody:
         required: true
         content:
@@ -1439,7 +1711,13 @@ paths:
     get:
       summary: List sign-ups
       description: Returns a list of sign-ups, sorted by ID.
-      operationId: list_signups
+      x-mcp:
+        description: >-
+          Use `event_id` or `status` to select sign-ups. Each sign-up records a
+          person's request to attend an event. For the event record, use
+          `get_event`. If the sign-up is linked to a contact or child, use
+          `get_contact` or `get_child` for that person's record.
+      operationId: list_event_signups
       parameters:
         - in: query
           name: event_id
@@ -1498,7 +1776,13 @@ paths:
     post:
       summary: Create a sign-up
       description: Create a sign-up with the provided settings.
-      operationId: create_calendar_signup
+      x-mcp:
+        description: >-
+          Use to create an event sign-up with the request fields. A sign-up
+          records a person's request to attend an event. For the event record,
+          use `get_event`. If the sign-up is linked to a contact or child, use
+          `get_contact` or `get_child` for that person's record.
+      operationId: create_event_signup
       requestBody:
         required: true
         content:
@@ -1527,11 +1811,11 @@ paths:
                 additionalProperties: false
           links:
             EditCategoryByID:
-              operationId: edit_calendar_signup
+              operationId: edit_event_signup
               parameters:
                 id: $response.body#/data/id
             DeleteCategoryByID:
-              operationId: delete_calendar_signup
+              operationId: delete_event_signup
               parameters:
                 id: $response.body#/data/id
         '400':
@@ -1552,7 +1836,12 @@ paths:
     get:
       summary: List tickets
       description: Returns a list of tickets, sorted by ID.
-      operationId: list_tickets
+      x-mcp:
+        description: >-
+          Use `event_id` to select tickets for an event. A ticket defines an
+          option for an event sign-up and may have a cost or capacity. For
+          sign-up records, use `list_event_signups` with `event_id`.
+      operationId: list_event_tickets
       parameters:
         - in: query
           name: event_id
@@ -2070,34 +2359,7 @@ components:
               description: Whether a person can cancel a Sign-Up to this Event.
               example: true
             confirmation_email:
-              type: object
-              description: Confirmation email details.
-              properties:
-                sender_email:
-                  type: string
-                  format: email
-                  description: The sender's email address for the confirmation email.
-                  example: admin@kingshopechurch.co.uk
-                sender_name:
-                  type: string
-                  description: The sender's name for the confirmation email.
-                  example: Kings Hope Booking
-                subject:
-                  type: string
-                  description: The subject for the confirmation email.
-                  example: You're booked!
-                body:
-                  type: string
-                  description: The html body for the confirmation email.
-                  example: >-
-                    <div>Dear ::first_name::,</div> <div>&nbsp;</div> <div>Here
-                    are your details!</div>
-              required:
-                - sender_email
-                - sender_name
-                - subject
-                - body
-              additionalProperties: false
+              $ref: '#/paths/~1calendar~1events/post/requestBody/content/application~1json/schema/oneOf/0/properties/signup_options/properties/confirmation_email'
           required:
             - capacity
             - sequence_signup

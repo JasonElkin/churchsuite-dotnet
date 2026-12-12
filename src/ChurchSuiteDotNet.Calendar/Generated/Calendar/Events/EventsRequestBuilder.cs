@@ -35,7 +35,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar/events{?category_ids%5B%5D*,order_by*,page*,per_page*,q*,sequence_id*,site_ids%5B%5D*,starts_after*,starts_before*,status*}", pathParameters)
+        public EventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar/events{?category_ids%5B%5D*,event_ids%5B%5D*,order_by*,page*,per_page*,q*,sequence_id*,site_ids%5B%5D*,starts_after*,starts_before*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar/events{?category_ids%5B%5D*,order_by*,page*,per_page*,q*,sequence_id*,site_ids%5B%5D*,starts_after*,starts_before*,status*}", rawUrl)
+        public EventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar/events{?category_ids%5B%5D*,event_ids%5B%5D*,order_by*,page*,per_page*,q*,sequence_id*,site_ids%5B%5D*,starts_after*,starts_before*,status*}", rawUrl)
         {
         }
         /// <summary>
@@ -240,6 +240,16 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
 #else
             [QueryParameter("category_ids%5B%5D")]
             public int?[] CategoryIds { get; set; }
+#endif
+            /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("event_ids%5B%5D")]
+            public int?[]? EventIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("event_ids%5B%5D")]
+            public int?[] EventIds { get; set; }
 #endif
             /// <summary>Order records by the specified field and sort direction.</summary>
             [QueryParameter("order_by")]

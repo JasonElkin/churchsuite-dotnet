@@ -101,6 +101,7 @@ namespace ChurchSuiteDotNet.Addressbook.Addressbook.Key_dates.Item
         /// <exception cref="global::ChurchSuiteDotNet.Addressbook.Models.Key_dates401Error">When receiving a 401 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Addressbook.Models.Key_dates403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Addressbook.Models.Key_dates404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::ChurchSuiteDotNet.Addressbook.Models.Key_dates409Error">When receiving a 409 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Addressbook.Models.Key_dates429Error">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -119,6 +120,7 @@ namespace ChurchSuiteDotNet.Addressbook.Addressbook.Key_dates.Item
                 { "401", global::ChurchSuiteDotNet.Addressbook.Models.Key_dates401Error.CreateFromDiscriminatorValue },
                 { "403", global::ChurchSuiteDotNet.Addressbook.Models.Key_dates403Error.CreateFromDiscriminatorValue },
                 { "404", global::ChurchSuiteDotNet.Addressbook.Models.Key_dates404Error.CreateFromDiscriminatorValue },
+                { "409", global::ChurchSuiteDotNet.Addressbook.Models.Key_dates409Error.CreateFromDiscriminatorValue },
                 { "429", global::ChurchSuiteDotNet.Addressbook.Models.Key_dates429Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Addressbook.Addressbook.Key_dates.Item.Key_datesPutResponse>(requestInfo, global::ChurchSuiteDotNet.Addressbook.Addressbook.Key_dates.Item.Key_datesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);

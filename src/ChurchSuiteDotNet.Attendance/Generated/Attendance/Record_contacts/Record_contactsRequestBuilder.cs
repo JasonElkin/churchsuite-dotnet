@@ -34,7 +34,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Record_contacts
         {
         }
         /// <summary>
-        /// Returns a list of contacts who were recorded as attending a gathering.
+        /// Returns a list of attendance record links containing contact IDs and names for contacts recorded as attending a gathering.
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Attendance.Attendance.Record_contacts.Record_contactsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Record_contacts
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Attendance.Attendance.Record_contacts.Record_contactsGetResponse>(requestInfo, global::ChurchSuiteDotNet.Attendance.Attendance.Record_contacts.Record_contactsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of contacts who were recorded as attending a gathering.
+        /// Returns a list of attendance record links containing contact IDs and names for contacts recorded as attending a gathering.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,7 +91,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Record_contacts
             return new global::ChurchSuiteDotNet.Attendance.Attendance.Record_contacts.Record_contactsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of contacts who were recorded as attending a gathering.
+        /// Returns a list of attendance record links containing contact IDs and names for contacts recorded as attending a gathering.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Record_contactsRequestBuilderGetQueryParameters 

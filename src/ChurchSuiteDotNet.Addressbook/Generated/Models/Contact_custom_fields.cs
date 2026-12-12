@@ -60,11 +60,19 @@ namespace ChurchSuiteDotNet.Addressbook.Models
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields.Contact_custom_fields_value>("value", Value);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember1"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember3"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember2&gt;
+        /// Composed type wrapper for classes <see cref="global::ChurchSuiteDotNet.Addressbook.Models.Address"/>, <see cref="global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember1"/>, <see cref="string"/>, List&lt;global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember2&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Contact_custom_fields_value : IComposedTypeWrapper, IParsable
         {
+            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Addressbook.Models.Address"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::ChurchSuiteDotNet.Addressbook.Models.Address? Address { get; set; }
+#nullable restore
+#else
+            public global::ChurchSuiteDotNet.Addressbook.Models.Address Address { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,14 +88,6 @@ namespace ChurchSuiteDotNet.Addressbook.Models
 #nullable restore
 #else
             public List<global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember2> ContactCustomFieldsValueMember2 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember3"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember3? ContactCustomFieldsValueMember3 { get; set; }
-#nullable restore
-#else
-            public global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember3 ContactCustomFieldsValueMember3 { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -123,13 +123,13 @@ namespace ChurchSuiteDotNet.Addressbook.Models
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
-                if(ContactCustomFieldsValueMember1 != null)
+                if(Address != null)
+                {
+                    return Address.GetFieldDeserializers();
+                }
+                else if(ContactCustomFieldsValueMember1 != null)
                 {
                     return ContactCustomFieldsValueMember1.GetFieldDeserializers();
-                }
-                else if(ContactCustomFieldsValueMember3 != null)
-                {
-                    return ContactCustomFieldsValueMember3.GetFieldDeserializers();
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -140,13 +140,13 @@ namespace ChurchSuiteDotNet.Addressbook.Models
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(ContactCustomFieldsValueMember1 != null)
+                if(Address != null)
+                {
+                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Addressbook.Models.Address>(null, Address);
+                }
+                else if(ContactCustomFieldsValueMember1 != null)
                 {
                     writer.WriteObjectValue<global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember1>(null, ContactCustomFieldsValueMember1);
-                }
-                else if(ContactCustomFieldsValueMember3 != null)
-                {
-                    writer.WriteObjectValue<global::ChurchSuiteDotNet.Addressbook.Models.Contact_custom_fields_valueMember3>(null, ContactCustomFieldsValueMember3);
                 }
                 else if(String != null)
                 {

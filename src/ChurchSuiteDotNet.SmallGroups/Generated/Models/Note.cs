@@ -48,10 +48,10 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
         /// <summary>Who the resource is visible to, or null if there are no restrictions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::ChurchSuiteDotNet.SmallGroups.Models.Note_visible_to? VisibleTo { get; set; }
+        public global::ChurchSuiteDotNet.SmallGroups.Models.Visible_to? VisibleTo { get; set; }
 #nullable restore
 #else
-        public global::ChurchSuiteDotNet.SmallGroups.Models.Note_visible_to VisibleTo { get; set; }
+        public global::ChurchSuiteDotNet.SmallGroups.Models.Visible_to VisibleTo { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -78,7 +78,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
                 { "modified_at", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "modified_by", n => { ModifiedBy = n.GetStringValue(); } },
                 { "pinned", n => { Pinned = n.GetBoolValue(); } },
-                { "visible_to", n => { VisibleTo = n.GetObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Note_visible_to>(global::ChurchSuiteDotNet.SmallGroups.Models.Note_visible_to.CreateFromDiscriminatorValue); } },
+                { "visible_to", n => { VisibleTo = n.GetObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Visible_to>(global::ChurchSuiteDotNet.SmallGroups.Models.Visible_to.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -90,7 +90,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("content", Content);
             writer.WriteBoolValue("pinned", Pinned);
-            writer.WriteObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Note_visible_to>("visible_to", VisibleTo);
+            writer.WriteObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Visible_to>("visible_to", VisibleTo);
         }
     }
 }

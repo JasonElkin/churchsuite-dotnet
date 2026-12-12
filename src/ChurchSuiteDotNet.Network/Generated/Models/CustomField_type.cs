@@ -7,6 +7,10 @@ namespace ChurchSuiteDotNet.Network.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CustomField_type
     {
+        [EnumMember(Value = "address")]
+        #pragma warning disable CS1591
+        Address,
+        #pragma warning restore CS1591
         [EnumMember(Value = "text")]
         #pragma warning disable CS1591
         Text,

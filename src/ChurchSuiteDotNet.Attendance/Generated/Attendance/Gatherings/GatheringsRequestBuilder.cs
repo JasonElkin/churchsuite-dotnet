@@ -21,6 +21,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings
         /// <summary>Gets an item from the ChurchSuiteDotNet.Attendance.attendance.gatherings.item collection</summary>
         /// <param name="position">ID of the record to retrieve.</param>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsItemRequestBuilder this[int position]
         {
             get
@@ -35,7 +36,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public GatheringsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/attendance/gatherings{?page*,per_page*,q*,site_ids%5B%5D*,status*}", pathParameters)
+        public GatheringsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/attendance/gatherings{?gathering_ids%5B%5D*,page*,per_page*,q*,site_ids%5B%5D*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,11 +44,11 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public GatheringsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/attendance/gatherings{?page*,per_page*,q*,site_ids%5B%5D*,status*}", rawUrl)
+        public GatheringsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/attendance/gatherings{?gathering_ids%5B%5D*,page*,per_page*,q*,site_ids%5B%5D*,status*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns a list of gatherings, sorted alphabetically by name.
+        /// Deprecated. Use `GET /account/gatherings` instead to list gatherings.
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -56,6 +57,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings
         /// <exception cref="global::ChurchSuiteDotNet.Attendance.Models.Gatherings401Error">When receiving a 401 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Attendance.Models.Gatherings403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Attendance.Models.Gatherings429Error">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsGetResponse?> GetAsync(Action<RequestConfiguration<global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsRequestBuilder.GatheringsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -76,10 +78,11 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsGetResponse>(requestInfo, global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of gatherings, sorted alphabetically by name.
+        /// Deprecated. Use `GET /account/gatherings` instead to list gatherings.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsRequestBuilder.GatheringsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -99,16 +102,27 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.GatheringsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of gatherings, sorted alphabetically by name.
+        /// Deprecated. Use `GET /account/gatherings` instead to list gatherings.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class GatheringsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("gathering_ids%5B%5D")]
+            public int?[]? GatheringIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("gathering_ids%5B%5D")]
+            public int?[] GatheringIds { get; set; }
+#endif
             /// <summary>Page number of items to return</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }

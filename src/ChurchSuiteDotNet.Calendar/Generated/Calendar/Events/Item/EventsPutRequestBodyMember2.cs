@@ -26,6 +26,14 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events.Item
 #endif
         /// <summary>Date and time the Event ends.</summary>
         public DateTimeOffset? EndsAt { get; set; }
+        /// <summary>The location property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? Location { get; set; }
+#nullable restore
+#else
+        public UntypedNode Location { get; set; }
+#endif
         /// <summary>The Event&apos;s name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -36,6 +44,14 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events.Item
 #endif
         /// <summary>If the Event is part of a sequence, this field should contain the sequence ID from an existing Event in the sequence.</summary>
         public int? SequenceId { get; set; }
+        /// <summary>Send an object to enable sign-up and update the supplied settings, or null to disable sign-up. Omit to keep the current settings.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ChurchSuiteDotNet.Calendar.Calendar.Events.Item.EventsPutRequestBodyMember2_signup_options? SignupOptions { get; set; }
+#nullable restore
+#else
+        public global::ChurchSuiteDotNet.Calendar.Calendar.Events.Item.EventsPutRequestBodyMember2_signup_options SignupOptions { get; set; }
+#endif
         /// <summary>List of all site IDs the Event belongs to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,8 +86,10 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events.Item
                 { "category_id", n => { CategoryId = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "ends_at", n => { EndsAt = n.GetDateTimeOffsetValue(); } },
+                { "location", n => { Location = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sequence_id", n => { SequenceId = n.GetIntValue(); } },
+                { "signup_options", n => { SignupOptions = n.GetObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.Item.EventsPutRequestBodyMember2_signup_options>(global::ChurchSuiteDotNet.Calendar.Calendar.Events.Item.EventsPutRequestBodyMember2_signup_options.CreateFromDiscriminatorValue); } },
                 { "site_ids", n => { SiteIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "starts_at", n => { StartsAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.Item.EventsPutRequestBodyMember2_status>(); } },
@@ -88,8 +106,10 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events.Item
             writer.WriteIntValue("category_id", CategoryId);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("ends_at", EndsAt);
+            writer.WriteObjectValue<UntypedNode>("location", Location);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("sequence_id", SequenceId);
+            writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.Item.EventsPutRequestBodyMember2_signup_options>("signup_options", SignupOptions);
             writer.WriteCollectionOfPrimitiveValues<int?>("site_ids", SiteIds);
             writer.WriteDateTimeOffsetValue("starts_at", StartsAt);
             writer.WriteEnumValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.Item.EventsPutRequestBodyMember2_status>("status", Status);

@@ -12,6 +12,7 @@ using ChurchSuiteDotNet.Children.Children.Groups;
 using ChurchSuiteDotNet.Children.Children.Key_date_resources;
 using ChurchSuiteDotNet.Children.Children.Key_dates;
 using ChurchSuiteDotNet.Children.Children.Parent_carer_relationships;
+using ChurchSuiteDotNet.Children.Children.Parent_carers;
 using ChurchSuiteDotNet.Children.Children.Tag_categories;
 using ChurchSuiteDotNet.Children.Children.Tag_resources;
 using ChurchSuiteDotNet.Children.Children.Tags;
@@ -93,6 +94,11 @@ namespace ChurchSuiteDotNet.Children.Children
         public global::ChurchSuiteDotNet.Children.Children.Parent_carer_relationships.Parent_carer_relationshipsRequestBuilder Parent_carer_relationships
         {
             get => new global::ChurchSuiteDotNet.Children.Children.Parent_carer_relationships.Parent_carer_relationshipsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The parent_carers property</summary>
+        public global::ChurchSuiteDotNet.Children.Children.Parent_carers.Parent_carersRequestBuilder Parent_carers
+        {
+            get => new global::ChurchSuiteDotNet.Children.Children.Parent_carers.Parent_carersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The tag_categories property</summary>
         public global::ChurchSuiteDotNet.Children.Children.Tag_categories.Tag_categoriesRequestBuilder Tag_categories

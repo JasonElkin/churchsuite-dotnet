@@ -1,6 +1,6 @@
 {
-  "descriptionHash": "64475A8146E09980CA960B94165E64BA63093CDDDACABC15AD412584AEA7D416EF361703F61D1667CFCDFF14B05D5E07677C3B40238027D7D79778CF7C59DAAA",
-  "descriptionLocation": "https://raw.githubusercontent.com/ChurchSuite/churchsuite-api/refs/heads/master/src/account.yaml",
+  "descriptionHash": "94BB5E88576993785C9D661DF5D2E93CC3AEF2FC7E242EDB8B6B254168525022B8BA68B8C44A734A4FF158B950F9169179C19CCB90487A254A9C0A815DD68ACA",
+  "descriptionLocation": "../../../specs/account.yaml",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.35.0",
   "clientClassName": "AccountClient",

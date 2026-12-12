@@ -34,7 +34,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item
         {
         }
         /// <summary>
-        /// Retrieve a single gathering identified by ID.
+        /// Deprecated. Use `GET /account/gatherings/{id}` instead to retrieve a gathering by ID.
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -43,6 +43,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item
         /// <exception cref="global::ChurchSuiteDotNet.Attendance.Models.Gatherings403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Attendance.Models.Gatherings404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Attendance.Models.Gatherings429Error">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsGetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -63,10 +64,11 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsGetResponse>(requestInfo, global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve a single gathering identified by ID.
+        /// Deprecated. Use `GET /account/gatherings/{id}` instead to retrieve a gathering by ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -86,6 +88,7 @@ namespace ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::ChurchSuiteDotNet.Attendance.Attendance.Gatherings.Item.GatheringsItemRequestBuilder(rawUrl, RequestAdapter);

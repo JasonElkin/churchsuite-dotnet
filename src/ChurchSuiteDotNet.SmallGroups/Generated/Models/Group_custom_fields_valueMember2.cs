@@ -8,20 +8,13 @@ using System;
 namespace ChurchSuiteDotNet.SmallGroups.Models
 {
     /// <summary>
-    /// An array of objects which contains the UUIDs of the selected responses for a checkbox field. If no checkboxes are selected an empty array will be returned.
+    /// The UUID of the selected response for a radio or select field.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class Group_custom_fields_valueMember2 : IAdditionalDataHolder, IParsable
+    public partial class Group_custom_fields_valueMember2 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::ChurchSuiteDotNet.SmallGroups.Models.Group_custom_fields_valueMember2"/> and sets the default values.
-        /// </summary>
-        public Group_custom_fields_valueMember2()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>The UUID</summary>
+        public Guid? Id { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -40,6 +33,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "id", n => { Id = n.GetGuidValue(); } },
             };
         }
         /// <summary>
@@ -49,7 +43,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteAdditionalData(AdditionalData);
+            writer.WriteGuidValue("id", Id);
         }
     }
 }
