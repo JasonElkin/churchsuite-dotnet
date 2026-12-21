@@ -35,7 +35,7 @@ namespace ChurchSuiteDotNet.Network.Network.Organisations
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public OrganisationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/network/organisations{?order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*}", pathParameters)
+        public OrganisationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/network/organisations{?label_option_uuids%5B%5D*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace ChurchSuiteDotNet.Network.Network.Organisations
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public OrganisationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/network/organisations{?order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*}", rawUrl)
+        public OrganisationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/network/organisations{?label_option_uuids%5B%5D*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,status*}", rawUrl)
         {
         }
         /// <summary>
@@ -109,6 +109,16 @@ namespace ChurchSuiteDotNet.Network.Network.Organisations
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OrganisationsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Filter records by their Labels. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("label_option_uuids%5B%5D")]
+            public Guid?[]? LabelOptionUuids { get; set; }
+#nullable restore
+#else
+            [QueryParameter("label_option_uuids%5B%5D")]
+            public Guid?[] LabelOptionUuids { get; set; }
+#endif
             /// <summary>Order records by the specified field and sort direction.</summary>
             [QueryParameter("order_by")]
             public global::ChurchSuiteDotNet.Network.Network.Organisations.GetOrder_byQueryParameterType? OrderBy { get; set; }

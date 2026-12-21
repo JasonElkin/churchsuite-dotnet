@@ -26,6 +26,14 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events.Item
 #endif
         /// <summary>Date and time the Event ends.</summary>
         public DateTimeOffset? EndsAt { get; set; }
+        /// <summary>Omit to leave existing labels unchanged; otherwise, the supplied array replaces all labels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? Labels { get; set; }
+#nullable restore
+#else
+        public UntypedNode Labels { get; set; }
+#endif
         /// <summary>The location property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -78,6 +86,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events.Item
                 { "category_id", n => { CategoryId = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "ends_at", n => { EndsAt = n.GetDateTimeOffsetValue(); } },
+                { "labels", n => { Labels = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "location", n => { Location = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sequence_id", n => { SequenceId = n.GetIntValue(); } },
@@ -97,6 +106,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events.Item
             writer.WriteIntValue("category_id", CategoryId);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("ends_at", EndsAt);
+            writer.WriteObjectValue<UntypedNode>("labels", Labels);
             writer.WriteObjectValue<UntypedNode>("location", Location);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("sequence_id", SequenceId);

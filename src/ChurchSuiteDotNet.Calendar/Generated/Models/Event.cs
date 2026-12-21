@@ -67,6 +67,14 @@ namespace ChurchSuiteDotNet.Calendar.Models
 #else
         public global::ChurchSuiteDotNet.Calendar.Models.Event_image Image { get; set; }
 #endif
+        /// <summary>Label responses for this resource.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::ChurchSuiteDotNet.Calendar.Models.Event_labels>? Labels { get; set; }
+#nullable restore
+#else
+        public List<global::ChurchSuiteDotNet.Calendar.Models.Event_labels> Labels { get; set; }
+#endif
         /// <summary>The location of the Event or Group, whether in-person or online.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -153,6 +161,7 @@ namespace ChurchSuiteDotNet.Calendar.Models
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "image", n => { Image = n.GetObjectValue<global::ChurchSuiteDotNet.Calendar.Models.Event_image>(global::ChurchSuiteDotNet.Calendar.Models.Event_image.CreateFromDiscriminatorValue); } },
+                { "labels", n => { Labels = n.GetCollectionOfObjectValues<global::ChurchSuiteDotNet.Calendar.Models.Event_labels>(global::ChurchSuiteDotNet.Calendar.Models.Event_labels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "location", n => { Location = n.GetObjectValue<global::ChurchSuiteDotNet.Calendar.Models.Event_location>(global::ChurchSuiteDotNet.Calendar.Models.Event_location.CreateFromDiscriminatorValue); } },
                 { "modified_at", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "modified_by", n => { ModifiedBy = n.GetStringValue(); } },
@@ -184,6 +193,7 @@ namespace ChurchSuiteDotNet.Calendar.Models
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Models.Event_image>("image", Image);
+            writer.WriteCollectionOfObjectValues<global::ChurchSuiteDotNet.Calendar.Models.Event_labels>("labels", Labels);
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Models.Event_location>("location", Location);
             writer.WriteDateTimeOffsetValue("modified_at", ModifiedAt);
             writer.WriteStringValue("modified_by", ModifiedBy);

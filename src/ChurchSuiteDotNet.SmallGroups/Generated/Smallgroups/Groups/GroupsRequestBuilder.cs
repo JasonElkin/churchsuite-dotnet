@@ -35,7 +35,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Smallgroups.Groups
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public GroupsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/smallgroups/groups{?cluster_ids%5B%5D*,days%5B%5D*,frequency*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,view*}", pathParameters)
+        public GroupsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/smallgroups/groups{?cluster_ids%5B%5D*,days%5B%5D*,frequency*,label_option_uuids%5B%5D*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,view*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Smallgroups.Groups
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public GroupsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/smallgroups/groups{?cluster_ids%5B%5D*,days%5B%5D*,frequency*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,view*}", rawUrl)
+        public GroupsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/smallgroups/groups{?cluster_ids%5B%5D*,days%5B%5D*,frequency*,label_option_uuids%5B%5D*,order_by*,page*,per_page*,q*,site_ids%5B%5D*,view*}", rawUrl)
         {
         }
         /// <summary>
@@ -132,6 +132,16 @@ namespace ChurchSuiteDotNet.SmallGroups.Smallgroups.Groups
             /// <summary>Filter records by the provided value.</summary>
             [QueryParameter("frequency")]
             public global::ChurchSuiteDotNet.SmallGroups.Smallgroups.Groups.GetFrequencyQueryParameterType? Frequency { get; set; }
+            /// <summary>Filter records by their Labels. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("label_option_uuids%5B%5D")]
+            public Guid?[]? LabelOptionUuids { get; set; }
+#nullable restore
+#else
+            [QueryParameter("label_option_uuids%5B%5D")]
+            public Guid?[] LabelOptionUuids { get; set; }
+#endif
             /// <summary>Order records by the specified field and sort direction.</summary>
             [QueryParameter("order_by")]
             public global::ChurchSuiteDotNet.SmallGroups.Smallgroups.Groups.GetOrder_byQueryParameterType? OrderBy { get; set; }

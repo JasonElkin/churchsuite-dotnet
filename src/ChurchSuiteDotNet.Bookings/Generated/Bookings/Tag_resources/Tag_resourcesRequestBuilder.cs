@@ -22,7 +22,7 @@ namespace ChurchSuiteDotNet.Bookings.Bookings.Tag_resources
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Tag_resourcesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/bookings/tag_resources{?customer_ids%5B%5D*,page*,per_page*,tag_ids%5B%5D*}", pathParameters)
+        public Tag_resourcesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/bookings/tag_resources{?customer_ids%5B%5D*,page*,per_page*,statuses%5B%5D*,tag_ids%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace ChurchSuiteDotNet.Bookings.Bookings.Tag_resources
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Tag_resourcesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/bookings/tag_resources{?customer_ids%5B%5D*,page*,per_page*,tag_ids%5B%5D*}", rawUrl)
+        public Tag_resourcesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/bookings/tag_resources{?customer_ids%5B%5D*,page*,per_page*,statuses%5B%5D*,tag_ids%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
@@ -237,6 +237,16 @@ namespace ChurchSuiteDotNet.Bookings.Bookings.Tag_resources
             /// <summary>Number of items to return per request</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
+            /// <summary>Filter by the linked customers&apos; statuses. This filter uses the logical OR operator. By default, include all statuses.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("statuses%5B%5D")]
+            public global::ChurchSuiteDotNet.Bookings.Bookings.Tag_resources.GetStatusesQueryParameterType[]? Statuses { get; set; }
+#nullable restore
+#else
+            [QueryParameter("statuses%5B%5D")]
+            public global::ChurchSuiteDotNet.Bookings.Bookings.Tag_resources.GetStatusesQueryParameterType[] Statuses { get; set; }
+#endif
             /// <summary>Filter records to those matching values in the provided array. This filter uses the logical OR operator.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
