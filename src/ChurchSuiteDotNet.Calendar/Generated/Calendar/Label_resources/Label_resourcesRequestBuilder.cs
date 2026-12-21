@@ -34,7 +34,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Label_resources
         {
         }
         /// <summary>
-        /// Returns a list of label resources
+        /// This is no longer recommended - please use the `labels` property on the Event schema to get label responses for an event. Returns a list of label resources
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -43,6 +43,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Label_resources
         /// <exception cref="global::ChurchSuiteDotNet.Calendar.Models.Label_resources401Error">When receiving a 401 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Calendar.Models.Label_resources403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::ChurchSuiteDotNet.Calendar.Models.Label_resources429Error">When receiving a 429 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesGetResponse?> GetAsync(Action<RequestConfiguration<global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesRequestBuilder.Label_resourcesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -63,10 +64,11 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Label_resources
             return await RequestAdapter.SendAsync<global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesGetResponse>(requestInfo, global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of label resources
+        /// This is no longer recommended - please use the `labels` property on the Event schema to get label responses for an event. Returns a list of label resources
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesRequestBuilder.Label_resourcesRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -86,12 +88,13 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Label_resources
         /// </summary>
         /// <returns>A <see cref="global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesRequestBuilder WithUrl(string rawUrl)
         {
             return new global::ChurchSuiteDotNet.Calendar.Calendar.Label_resources.Label_resourcesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of label resources
+        /// This is no longer recommended - please use the `labels` property on the Event schema to get label responses for an event. Returns a list of label resources
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Label_resourcesRequestBuilderGetQueryParameters 

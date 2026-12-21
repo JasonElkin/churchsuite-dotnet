@@ -13,7 +13,7 @@ namespace ChurchSuiteDotNet.Calendar.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SignupAddNonLinkedPerson : IParsable
     {
-        /// <summary>The Sign-Up&apos;s email address. If this is not provided and the Sign-Up is linked to a Contact or Child, the Contact or Child&apos;s email will be used.</summary>
+        /// <summary>The Sign-Up&apos;s email address. If `send_confirmation` is true, this is required.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Email { get; set; }
@@ -67,7 +67,7 @@ namespace ChurchSuiteDotNet.Calendar.Models
 #else
         public List<global::ChurchSuiteDotNet.Calendar.Models.SignupAddNonLinkedPerson.Signups> QuestionResponses { get; set; }
 #endif
-        /// <summary>Whether to send a confirmation email to the Sign-Up.</summary>
+        /// <summary>Whether to send a confirmation email to the Sign-Up. If this is true `email` is required.</summary>
         public bool? SendConfirmation { get; set; }
         /// <summary>The Ticket ID the Sign-Up is linked to. This is required of the Event has tickets.</summary>
         public int? TicketId { get; set; }

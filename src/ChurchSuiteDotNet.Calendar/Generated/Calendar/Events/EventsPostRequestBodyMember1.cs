@@ -26,6 +26,14 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
 #endif
         /// <summary>Date and time the Event ends.</summary>
         public DateTimeOffset? EndsAt { get; set; }
+        /// <summary>Label responses for this resource.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_labels>? Labels { get; set; }
+#nullable restore
+#else
+        public List<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_labels> Labels { get; set; }
+#endif
         /// <summary>A physical or online location for the Event. Sending this object replaces the current location details.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -78,6 +86,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
                 { "category_id", n => { CategoryId = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "ends_at", n => { EndsAt = n.GetDateTimeOffsetValue(); } },
+                { "labels", n => { Labels = n.GetCollectionOfObjectValues<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_labels>(global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_labels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "location", n => { Location = n.GetObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location>(global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sequence_id", n => { SequenceId = n.GetIntValue(); } },
@@ -97,6 +106,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
             writer.WriteIntValue("category_id", CategoryId);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("ends_at", EndsAt);
+            writer.WriteCollectionOfObjectValues<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1_labels>("labels", Labels);
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Calendar.Calendar.Events.EventsPostRequestBodyMember1.EventsPostRequestBodyMember1_location>("location", Location);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("sequence_id", SequenceId);

@@ -53,6 +53,14 @@ namespace ChurchSuiteDotNet.Network.Models
         public bool? Embed { get; set; }
         /// <summary>The Organisation&apos;s ID.</summary>
         public int? Id { get; set; }
+        /// <summary>Label responses for this resource.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::ChurchSuiteDotNet.Network.Models.Organisation_labels>? Labels { get; set; }
+#nullable restore
+#else
+        public List<global::ChurchSuiteDotNet.Network.Models.Organisation_labels> Labels { get; set; }
+#endif
         /// <summary>External links for the Organisation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -147,6 +155,7 @@ namespace ChurchSuiteDotNet.Network.Models
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "embed", n => { Embed = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
+                { "labels", n => { Labels = n.GetCollectionOfObjectValues<global::ChurchSuiteDotNet.Network.Models.Organisation_labels>(global::ChurchSuiteDotNet.Network.Models.Organisation_labels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "links", n => { Links = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "meeting_address", n => { MeetingAddress = n.GetObjectValue<global::ChurchSuiteDotNet.Network.Models.Office_address>(global::ChurchSuiteDotNet.Network.Models.Office_address.CreateFromDiscriminatorValue); } },
                 { "modified_at", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
@@ -174,6 +183,7 @@ namespace ChurchSuiteDotNet.Network.Models
             writer.WriteStringValue("email", Email);
             writer.WriteBoolValue("embed", Embed);
             writer.WriteIntValue("id", Id);
+            writer.WriteCollectionOfObjectValues<global::ChurchSuiteDotNet.Network.Models.Organisation_labels>("labels", Labels);
             writer.WriteCollectionOfPrimitiveValues<string>("links", Links);
             writer.WriteObjectValue<global::ChurchSuiteDotNet.Network.Models.Office_address>("meeting_address", MeetingAddress);
             writer.WriteDateTimeOffsetValue("modified_at", ModifiedAt);

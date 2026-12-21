@@ -74,6 +74,14 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
 #else
         public global::ChurchSuiteDotNet.SmallGroups.Models.Group_image Image { get; set; }
 #endif
+        /// <summary>Label responses for this resource.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::ChurchSuiteDotNet.SmallGroups.Models.Group_labels>? Labels { get; set; }
+#nullable restore
+#else
+        public List<global::ChurchSuiteDotNet.SmallGroups.Models.Group_labels> Labels { get; set; }
+#endif
         /// <summary>The location of the Event or Group, whether in-person or online.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -164,6 +172,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "image", n => { Image = n.GetObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Group_image>(global::ChurchSuiteDotNet.SmallGroups.Models.Group_image.CreateFromDiscriminatorValue); } },
+                { "labels", n => { Labels = n.GetCollectionOfObjectValues<global::ChurchSuiteDotNet.SmallGroups.Models.Group_labels>(global::ChurchSuiteDotNet.SmallGroups.Models.Group_labels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "location", n => { Location = n.GetObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Group_location>(global::ChurchSuiteDotNet.SmallGroups.Models.Group_location.CreateFromDiscriminatorValue); } },
                 { "modified_at", n => { ModifiedAt = n.GetDateTimeOffsetValue(); } },
                 { "modified_by", n => { ModifiedBy = n.GetStringValue(); } },
@@ -194,6 +203,7 @@ namespace ChurchSuiteDotNet.SmallGroups.Models
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Group_image>("image", Image);
+            writer.WriteCollectionOfObjectValues<global::ChurchSuiteDotNet.SmallGroups.Models.Group_labels>("labels", Labels);
             writer.WriteObjectValue<global::ChurchSuiteDotNet.SmallGroups.Models.Group_location>("location", Location);
             writer.WriteDateTimeOffsetValue("modified_at", ModifiedAt);
             writer.WriteStringValue("modified_by", ModifiedBy);

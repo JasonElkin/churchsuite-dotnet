@@ -35,7 +35,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar/events{?category_ids%5B%5D*,event_ids%5B%5D*,order_by*,page*,per_page*,q*,sequence_id*,site_ids%5B%5D*,starts_after*,starts_before*,status*}", pathParameters)
+        public EventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar/events{?category_ids%5B%5D*,event_ids%5B%5D*,label_option_uuids%5B%5D*,order_by*,page*,per_page*,q*,sequence_id*,site_ids%5B%5D*,starts_after*,starts_before*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar/events{?category_ids%5B%5D*,event_ids%5B%5D*,order_by*,page*,per_page*,q*,sequence_id*,site_ids%5B%5D*,starts_after*,starts_before*,status*}", rawUrl)
+        public EventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar/events{?category_ids%5B%5D*,event_ids%5B%5D*,label_option_uuids%5B%5D*,order_by*,page*,per_page*,q*,sequence_id*,site_ids%5B%5D*,starts_after*,starts_before*,status*}", rawUrl)
         {
         }
         /// <summary>
@@ -250,6 +250,16 @@ namespace ChurchSuiteDotNet.Calendar.Calendar.Events
 #else
             [QueryParameter("event_ids%5B%5D")]
             public int?[] EventIds { get; set; }
+#endif
+            /// <summary>Filter records by their Labels. This filter uses the logical OR operator.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("label_option_uuids%5B%5D")]
+            public Guid?[]? LabelOptionUuids { get; set; }
+#nullable restore
+#else
+            [QueryParameter("label_option_uuids%5B%5D")]
+            public Guid?[] LabelOptionUuids { get; set; }
 #endif
             /// <summary>Order records by the specified field and sort direction.</summary>
             [QueryParameter("order_by")]
